@@ -1,6 +1,6 @@
 # Dataset Quality Audit & Pokhara Metropolitan City Readiness Review
 
-> Historical audit of the raw export. See the [unified dataset report](unified-dataset.md) for the cleaned release. Interpret the perceptual matches below as similarity flags. Equal hashes do not prove image identity, and the amount of score inflation is unknown. Local species frequencies and camera distances still need field confirmation.
+> Historical audit of the raw export. See the [current dataset report](release-2.md) for the cleaned release. Interpret the perceptual matches below as similarity flags. Equal hashes do not prove image identity, and the amount of score inflation is unknown. Local species frequencies and camera distances still need field confirmation.
 
 **Verdict:** **NOT sufficient on its own** for a production Pokhara Metropolitan City municipal monkey detection system. The current dataset (`data/`, sourced from Roboflow `aaa-bpy7y/monkey-8wuhp` v2) should only be used as a **cleaned and deduplicated warm-start pre-training dataset**, never as the sole training set or as an unbiased evaluation benchmark.
 
@@ -10,9 +10,9 @@
 
 | Split | Images | Labels | Total Boxes | Avg Boxes/Img | Unique Pre-`.rf.` Bases | Disk Size |
 |---|---:|---:|---:|---:|---:|---:|
-| `data/train` | 9,732 | 9,732 | 12,612 | 1.30 | 4,866 (2× aug) | 451.3 MB |
-| `data/valid` | 974 | 974 | 1,264 | 1.30 | 974 | 45.9 MB |
-| `data/test` | 243 | 243 | 327 | 1.35 | 243 | 11.2 MB |
+| `data/raw/legacy/train` | 9,732 | 9,732 | 12,612 | 1.30 | 4,866 (2× aug) | 451.3 MB |
+| `data/raw/legacy/valid` | 974 | 974 | 1,264 | 1.30 | 974 | 45.9 MB |
+| `data/raw/legacy/test` | 243 | 243 | 327 | 1.35 | 243 | 11.2 MB |
 | **Total** | **10,949** | **10,949** | **14,203** | **1.30** | — | **508.4 MB** |
 
 - **Format integrity:** `nc: 1` (`0: monkey`), all `.jpg` images, 0 missing image/label pairs, 0 corrupt JPEGs, 0 malformed label lines, 0 out-of-bounds normalized coordinates.

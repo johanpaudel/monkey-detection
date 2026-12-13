@@ -6,7 +6,7 @@ __pycache__/
 .env.*
 !.env.example
 data/*
-!data/.gitkeep
+!data/README.md
 models/*
 !models/.gitkeep
 outputs/*

@@ -13,8 +13,9 @@ import numpy as np
 from PIL import Image, ImageOps, ImageStat
 from fetch_sources import DATA, index, member
 
-WORK = DATA / "screened"
-OUT = DATA / "unified"
+WORK = DATA.parent / "cache" / "screened"
+OUT = DATA / "release-1"
+LEGACY = DATA / "legacy"
 RESIZE = Image.Resampling.LANCZOS
 
 
@@ -73,12 +74,12 @@ def screen(source, key, payload, boxes, label="", dims=None):
 
 def legacy():
     for split in ["train", "valid", "test"]:
-        for path in sorted((DATA / split / "images").glob("*.jpg")):
-            txt = DATA / split / "labels" / (path.stem + ".txt")
+        for path in sorted((LEGACY / split / "images").glob("*.jpg")):
+            txt = LEGACY / split / "labels" / (path.stem + ".txt")
             rows = [line.split() for line in txt.read_text().splitlines() if line.strip()]
             boxes = [list(map(float, row[1:])) for row in rows] if rows and all(
                 len(row) == 5 and row[0] == "0" for row in rows) else None
-            yield screen("legacy", path.relative_to(DATA).as_posix(), path.read_bytes(), boxes)
+            yield screen("legacy", path.relative_to(LEGACY).as_posix(), path.read_bytes(), boxes)
 
 
 def kyoto_item(record):

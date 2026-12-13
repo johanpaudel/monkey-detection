@@ -120,7 +120,7 @@ def report(rows):
 
 def export(rows, info):
     if OUT.exists():
-        raise FileExistsError("Use a fresh destination or archive your previous unified folder")
+        raise FileExistsError(f"Base release already exists at {OUT}")
     for split in SPLITS:
         for kind in ("images", "labels"):
             (OUT / split / kind).mkdir(parents=True)

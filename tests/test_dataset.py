@@ -10,6 +10,7 @@ AVAILABLE = all(importlib.util.find_spec(name) for name in ("numpy", "PIL"))
 if AVAILABLE:
     sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
     import build_dataset as build
+    import unify
     from prepare_dataset import rect
     sys.path.pop(0)
 
@@ -46,3 +47,31 @@ class DatasetTests(unittest.TestCase):
         rows = [dict(source="legacy", uid=str(i), key=f"abc.rf.{i}.jpg", normal=h, mirror=h)
                 for i, h in enumerate([1, 65535])]
         self.assertEqual(len(build.components(rows)), 1)
+
+    def test_grid_and_yolo_bounds(self):
+        self.assertEqual(unify.grid([[0, 0, 200, 150]], (200, 150)), [[.5, .5, 1, 1]])
+        for bad in ([0, 0, 201, 150], [3, 2, 3, 20], [11, 12, 10, 20]):
+            with self.assertRaises(ValueError):
+                unify.grid([bad], (200, 150))
+
+    def test_matching_contributors_and_sites_are_held_out(self):
+        rows = [dict(group=str(i), source="observation", contributor="u", split=s)
+                for i,s in enumerate(("train","research"))]
+        rows += [dict(group="wcs:1", source="WCS", split=s) for s in ("train","test")]
+        unify.partition(rows)
+        self.assertEqual([r["split"] for r in rows], ["research","research","test","test"])
+
+    def test_noncommercial_and_missing_photo_labels_rejected(self):
+        row = dict(uid="abc", source="observation", group="test", split="train",
+                   boxes=[[.5,.5,1,1]], license="CC BY-NC-SA 4.0")
+        with self.assertRaises(ValueError):
+            unify.validate([row])
+        with self.assertRaises(ValueError):
+            unify.validate([{**row, "split":"research", "boxes":[]}])
+
+    def test_mirrored_near_match_excluded(self):
+        rows = [dict(uid="left", normal=1, mirror=65535, sha256="a"),
+                dict(uid="right", normal=65534, mirror=30, sha256="b")]
+        kept, removed = unify.dedup([{**r, "split":"train"} for r in rows])
+        self.assertEqual([r["uid"] for r in kept], ["left"])
+        self.assertEqual(removed[0]["match"], "left")

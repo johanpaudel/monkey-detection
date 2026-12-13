@@ -4,7 +4,9 @@ An early prototype for detecting monkeys in images and camera footage. The inten
 
 ## Current status
 
-The [unified dataset report and build instructions](docs/unified-dataset.md) cover the cleaned development set, real field backgrounds, source-separated evaluation and remaining limitations. Local training should reference `data/unified/data.yaml`. Raw and processed images stay outside Git.
+**Dataset review in progress.** The [unified release 2 report](docs/release-2.md) covers 4,466 local images including 333 wildlife camera-trap frames and 105 research video frames. See the [species audit](docs/species-review.md) and [local data guide](data/README.md).
+
+Use `data/unified/data.yaml` as the only active configuration. It selects 4,324 images across train, validation and test. Another 142 noncommercial research images share the manifest and stay outside those splits. Draft annotations still need independent review. Raw and processed images stay outside Git.
 
 See the [Pokhara research and pilot methodology](docs/pokhara-methodology.md) for dataset sources, camera selection, independent evaluation and proposed deployment criteria.
 

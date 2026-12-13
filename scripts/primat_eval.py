@@ -8,13 +8,13 @@ import tarfile
 import av
 from PIL import Image
 
-root = Path("data/primat-research")
-metadata = json.loads(Path("data/auxiliary.json").read_text())["primat"]
+root = Path("data/research/primat-research")
+metadata = json.loads(Path("data/research/auxiliary.json").read_text())["primat"]
 for kind in ("images", "labels"):
     (root / "val" / kind).mkdir(parents=True, exist_ok=True)
 
 stats = {}
-with tarfile.open("data/primat-eval.tar") as t:
+with tarfile.open("data/raw/primat-eval.tar") as t:
     for clip, spec in metadata["clips"].items():
         gt = defaultdict(list)
         lines = t.extractfile(f"macaque_videos_eval/{clip}/gt/gt.txt").read().splitlines()

@@ -3,9 +3,9 @@ import json
 from pathlib import Path
 
 base = Path("data")
-data = json.loads((base / "unified/eda.json").read_text())
-extra = json.loads((base / "auxiliary.json").read_text())
-extra["primat_sample"] = json.loads((base / "primat-research/eda.json").read_text())
+data = json.loads((base / "raw/release-1/eda.json").read_text())
+extra = json.loads((base / "research/auxiliary.json").read_text())
+extra["primat_sample"] = json.loads((base / "research/primat-research/eda.json").read_text())
 docs = Path("docs")
 (docs / "eda.json").write_text(json.dumps({**data, **extra}, indent=2)+"\n")
 svg = ['<svg xmlns="http://www.w3.org/2000/svg" width="960" height="560" viewBox="0 0 960 560">',

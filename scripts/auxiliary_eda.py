@@ -10,7 +10,7 @@ from pathlib import Path
 from statistics import median
 from PIL import Image
 
-data = Path("data")
+data = Path("data/raw")
 archive = data / "primat-eval.tar"
 with archive.open("rb") as fh:
     digest = hashlib.md5()
@@ -54,4 +54,6 @@ stills = dict(images=len(dims), unique_files=len(hashes), median_width=median(x 
               median_height=median(y for x,y in dims))
 out = dict(primat=video, unboxed=stills)
 print(out)
-(data / "auxiliary.json").write_text(json.dumps(out, indent=2)+"\n")
+research = data.parent / "research"
+research.mkdir(exist_ok=True)
+(research / "auxiliary.json").write_text(json.dumps(out, indent=2)+"\n")

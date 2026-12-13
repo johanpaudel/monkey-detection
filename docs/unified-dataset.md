@@ -1,6 +1,6 @@
 # Pokhara monkey detection dataset · development release 1
 
-Built 13 December 2026. Use `data/unified/data.yaml` for single-class YOLO experiments. Original material remains untouched. The locally generated manifest records source, original filename, disposition, and, for retained examples, the split, original SHA-256, cluster, boxes and output ID. See [aggregate EDA](eda.json) for counts and the [pilot protocol](pokhara-methodology.md) for field validation.
+Archived under `data/raw/release-1/`. The current [release 2 report](release-2.md) covers the active configuration. This document describes the 13 December 2026 base snapshot and its original build. The manifest records source, original filename, disposition, split, original SHA-256, cluster, boxes and output ID. See [aggregate EDA](eda.json) for base counts and the [pilot protocol](pokhara-methodology.md) for field validation.
 
 ![Distribution of images and small targets](eda.svg)
 
@@ -50,11 +50,11 @@ The mixed collection has no single verified redistribution license. Keep it priv
 
 ## Separate video benchmark
 
-For permitted noncommercial evaluation, use `data/primat-research/data.yaml` with the validation split. Decoded frame totals matched the sequence metadata in all 12 videos. Sampling annotated frames every sixth frame yielded **750 images, 2,039 boxes and 340 small boxes**. The last group is concentrated in one sequence, vid_722, with 183 of the 340. Report results per clip as well as pooled. These frames have no independent negative control and do not replace local field testing. Keep them out of training.
+For permitted noncommercial evaluation, use `data/research/primat-research/data.yaml` with the validation split. Decoded frame totals matched the sequence metadata in all 12 videos. Sampling annotated frames every sixth frame yielded **750 images, 2,039 boxes and 340 small boxes**. The last group is concentrated in one sequence, vid_722, with 183 of the 340. Report results per clip as well as pooled. These frames have no independent negative control and do not replace local field testing. Keep them out of training.
 
 ## Rebuild locally
 
-Use Python 3.12 with NumPy 2.3.5 and Pillow 13.0.0 as tested. Start with the original Roboflow v2 under `data/{train,valid,test}/{images,labels}` and a fresh output location. Run from the repository root. Some downloads use byte offsets specific to these ZIP versions. If archives change, recheck the headers and CRCs and repeat the review.
+Use Python 3.12 with NumPy 2.3.5 and Pillow 13.0.0 as tested. Start with the original Roboflow v2 under `data/raw/legacy/{train,valid,test}/{images,labels}` and a fresh output location. Run from the repository root. Some downloads use byte offsets specific to these ZIP versions. If archives change, recheck the headers and CRCs and repeat the review.
 
 ```sh
 python -m pip install numpy==2.3.5 Pillow==13.0.0
@@ -71,8 +71,8 @@ python scripts/build_dataset.py verify
 For the separate research inventory and aggregate chart, also obtain the two excluded sources above.
 
 ```sh
-curl -fL https://data.goettingen-research-online.de/api/access/datafile/128223 -o data/primat-eval.tar
-curl -fL https://www.kaggle.com/api/v1/datasets/download/chathinirathnayake/macaque-monkey-images -o data/macaque.zip
+curl -fL https://data.goettingen-research-online.de/api/access/datafile/128223 -o data/raw/primat-eval.tar
+curl -fL https://www.kaggle.com/api/v1/datasets/download/chathinirathnayake/macaque-monkey-images -o data/raw/macaque.zip
 python scripts/auxiliary_eda.py
 python -m pip install av==16.0.1
 python scripts/primat_eval.py

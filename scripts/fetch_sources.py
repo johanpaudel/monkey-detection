@@ -9,7 +9,7 @@ from pathlib import Path
 from concurrent.futures import ThreadPoolExecutor
 from urllib.request import Request, urlopen
 
-DATA = Path("data")
+DATA = Path("data/raw")
 KYOTO = "https://www.pri.kyoto-u.ac.jp/datasets/macaquepose/macaquepose_v1.zip"
 KAGGLE = "https://www.kaggle.com/api/v1/datasets/download/"
 INTRUDER = KAGGLE + "tarunbisht11/intruder-detection"
@@ -116,7 +116,7 @@ def main():
     parser.add_argument("source", choices=["kyoto", "kaggle", "intruder", "fields"])
     parser.add_argument("--per-zoo", type=int, default=600)
     args = parser.parse_args()
-    DATA.mkdir(exist_ok=True)
+    DATA.mkdir(exist_ok=True, parents=True)
     if args.source == "kyoto":
         kyoto(args.per_zoo)
     elif args.source == "fields":

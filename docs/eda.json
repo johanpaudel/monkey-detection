@@ -1,0 +1,408 @@
+{
+  "total": {
+    "images": 4595,
+    "positives": 2939,
+    "negatives": 1656,
+    "boxes": 3878,
+    "multi": 460,
+    "tiny": 23,
+    "small": 149,
+    "large": 677,
+    "median_area_pct": 23.19,
+    "median_luma": 112.6
+  },
+  "splits": {
+    "train": {
+      "images": 2766,
+      "positives": 2194,
+      "negatives": 572,
+      "boxes": 3018,
+      "multi": 370,
+      "tiny": 23,
+      "small": 148,
+      "large": 413,
+      "median_area_pct": 19.82,
+      "median_luma": 111.7
+    },
+    "valid": {
+      "images": 698,
+      "positives": 600,
+      "negatives": 98,
+      "boxes": 670,
+      "multi": 60,
+      "tiny": 0,
+      "small": 0,
+      "large": 181,
+      "median_area_pct": 34.62,
+      "median_luma": 113.0
+    },
+    "test": {
+      "images": 1131,
+      "positives": 145,
+      "negatives": 986,
+      "boxes": 190,
+      "multi": 30,
+      "tiny": 0,
+      "small": 1,
+      "large": 83,
+      "median_area_pct": 43.1,
+      "median_luma": 114.8
+    }
+  },
+  "sources": {
+    "ZooD": {
+      "images": 600,
+      "positives": 600,
+      "negatives": 0,
+      "boxes": 670,
+      "multi": 60,
+      "tiny": 0,
+      "small": 0,
+      "large": 181,
+      "median_area_pct": 34.62,
+      "median_luma": 111.8
+    },
+    "ZooC": {
+      "images": 600,
+      "positives": 600,
+      "negatives": 0,
+      "boxes": 701,
+      "multi": 91,
+      "tiny": 0,
+      "small": 0,
+      "large": 200,
+      "median_area_pct": 37.68,
+      "median_luma": 92.6
+    },
+    "intruder": {
+      "images": 1131,
+      "positives": 145,
+      "negatives": 986,
+      "boxes": 190,
+      "multi": 30,
+      "tiny": 0,
+      "small": 1,
+      "large": 83,
+      "median_area_pct": 43.1,
+      "median_luma": 114.8
+    },
+    "small": {
+      "images": 507,
+      "positives": 184,
+      "negatives": 323,
+      "boxes": 499,
+      "multi": 73,
+      "tiny": 3,
+      "small": 11,
+      "large": 82,
+      "median_area_pct": 14.03,
+      "median_luma": 123.3
+    },
+    "crop": {
+      "images": 272,
+      "positives": 0,
+      "negatives": 272,
+      "boxes": 0,
+      "multi": 0,
+      "tiny": 0,
+      "small": 0,
+      "large": 0,
+      "median_area_pct": null,
+      "median_luma": 124.4
+    },
+    "field": {
+      "images": 75,
+      "positives": 0,
+      "negatives": 75,
+      "boxes": 0,
+      "multi": 0,
+      "tiny": 0,
+      "small": 0,
+      "large": 0,
+      "median_area_pct": null,
+      "median_luma": 112.3
+    },
+    "legacy": {
+      "images": 1410,
+      "positives": 1410,
+      "negatives": 0,
+      "boxes": 1818,
+      "multi": 206,
+      "tiny": 20,
+      "small": 137,
+      "large": 131,
+      "median_area_pct": 13.83,
+      "median_luma": 117.3
+    }
+  },
+  "decisions": {
+    "ZooD": {
+      "kept": 600
+    },
+    "ZooC": {
+      "kept": 600
+    },
+    "intruder": {
+      "kept": 1131
+    },
+    "small": {
+      "kept": 507,
+      "duplicate": 12,
+      "review_exclusion": 1
+    },
+    "crop": {
+      "kept": 272,
+      "duplicate": 9,
+      "review_exclusion": 21
+    },
+    "field": {
+      "kept": 75,
+      "texture_subsample": 320,
+      "low_contrast": 5
+    },
+    "legacy": {
+      "review_exclusion": 1337,
+      "duplicate": 5846,
+      "kept": 1410,
+      "dark_corners": 291,
+      "extreme_closeup": 800,
+      "invalid_box": 2,
+      "low_resolution": 1263
+    }
+  },
+  "crop_labels": {
+    "jute": 43,
+    "maize": 43,
+    "rice": 49,
+    "sugarcane": 45,
+    "wheat": 48,
+    "test_crop_image": 44
+  },
+  "primat": {
+    "files": 12,
+    "sequences": 12,
+    "frames": 4465,
+    "boxes": 12130,
+    "median_area_pct": 2.3,
+    "below_one_pct": 2023,
+    "clips": {
+      "vid_846": {
+        "frames": 361,
+        "fps": 30,
+        "resolution": [
+          1920,
+          1080
+        ],
+        "boxes": 722,
+        "tracks": 2,
+        "annotated_frames": 361,
+        "peak": 2
+      },
+      "vid_934": {
+        "frames": 361,
+        "fps": 30,
+        "resolution": [
+          1920,
+          1080
+        ],
+        "boxes": 807,
+        "tracks": 3,
+        "annotated_frames": 361,
+        "peak": 3
+      },
+      "vid_942": {
+        "frames": 381,
+        "fps": 30,
+        "resolution": [
+          1920,
+          1080
+        ],
+        "boxes": 762,
+        "tracks": 2,
+        "annotated_frames": 381,
+        "peak": 2
+      },
+      "vid_317": {
+        "frames": 359,
+        "fps": 30,
+        "resolution": [
+          1920,
+          1080
+        ],
+        "boxes": 359,
+        "tracks": 1,
+        "annotated_frames": 359,
+        "peak": 1
+      },
+      "vid_628": {
+        "frames": 359,
+        "fps": 30,
+        "resolution": [
+          1920,
+          1080
+        ],
+        "boxes": 1139,
+        "tracks": 4,
+        "annotated_frames": 359,
+        "peak": 4
+      },
+      "vid_817": {
+        "frames": 391,
+        "fps": 30,
+        "resolution": [
+          1920,
+          1080
+        ],
+        "boxes": 2296,
+        "tracks": 7,
+        "annotated_frames": 391,
+        "peak": 7
+      },
+      "vid_365": {
+        "frames": 360,
+        "fps": 30,
+        "resolution": [
+          1920,
+          1080
+        ],
+        "boxes": 1189,
+        "tracks": 4,
+        "annotated_frames": 360,
+        "peak": 4
+      },
+      "vid_192": {
+        "frames": 360,
+        "fps": 30,
+        "resolution": [
+          1920,
+          1080
+        ],
+        "boxes": 806,
+        "tracks": 3,
+        "annotated_frames": 360,
+        "peak": 3
+      },
+      "vid_307": {
+        "frames": 391,
+        "fps": 30,
+        "resolution": [
+          1920,
+          1080
+        ],
+        "boxes": 1015,
+        "tracks": 8,
+        "annotated_frames": 387,
+        "peak": 4
+      },
+      "vid_593": {
+        "frames": 360,
+        "fps": 30,
+        "resolution": [
+          1920,
+          1080
+        ],
+        "boxes": 1080,
+        "tracks": 3,
+        "annotated_frames": 360,
+        "peak": 3
+      },
+      "vid_722": {
+        "frames": 391,
+        "fps": 30,
+        "resolution": [
+          1920,
+          1080
+        ],
+        "boxes": 1173,
+        "tracks": 3,
+        "annotated_frames": 391,
+        "peak": 3
+      },
+      "vid_038": {
+        "frames": 391,
+        "fps": 30,
+        "resolution": [
+          1920,
+          1080
+        ],
+        "boxes": 782,
+        "tracks": 2,
+        "annotated_frames": 391,
+        "peak": 2
+      }
+    }
+  },
+  "unboxed": {
+    "images": 773,
+    "unique_files": 773,
+    "median_width": 1280,
+    "median_height": 720
+  },
+  "primat_sample": {
+    "vid_846": {
+      "images": 61,
+      "boxes": 122,
+      "small": 0
+    },
+    "vid_934": {
+      "images": 61,
+      "boxes": 136,
+      "small": 0
+    },
+    "vid_942": {
+      "images": 64,
+      "boxes": 128,
+      "small": 0
+    },
+    "vid_317": {
+      "images": 60,
+      "boxes": 60,
+      "small": 10
+    },
+    "vid_628": {
+      "images": 60,
+      "boxes": 191,
+      "small": 13
+    },
+    "vid_817": {
+      "images": 66,
+      "boxes": 388,
+      "small": 3
+    },
+    "vid_365": {
+      "images": 60,
+      "boxes": 198,
+      "small": 51
+    },
+    "vid_192": {
+      "images": 60,
+      "boxes": 134,
+      "small": 43
+    },
+    "vid_307": {
+      "images": 66,
+      "boxes": 172,
+      "small": 37
+    },
+    "vid_593": {
+      "images": 60,
+      "boxes": 180,
+      "small": 0
+    },
+    "vid_722": {
+      "images": 66,
+      "boxes": 198,
+      "small": 183
+    },
+    "vid_038": {
+      "images": 66,
+      "boxes": 132,
+      "small": 0
+    },
+    "total": {
+      "images": 750,
+      "boxes": 2039,
+      "small": 340
+    }
+  }
+}

@@ -4,6 +4,10 @@ An early prototype for detecting monkeys in images and camera footage. The inten
 
 ## Current status
 
+The [unified dataset report and build instructions](docs/unified-dataset.md) cover the cleaned development set, real field backgrounds, source-separated evaluation and remaining limitations. Local training should reference `data/unified/data.yaml`. Raw and processed images stay outside Git.
+
+See the [Pokhara research and pilot methodology](docs/pokhara-methodology.md) for dataset sources, camera selection, independent evaluation and proposed deployment criteria.
+
 The first YOLO26n pilot was trained for 10 epochs on Roboflow Monkey v2. On its 243 held-out images, precision was 0.902, recall 0.847, mAP@50 was 0.909, and mAP@50–95 was 0.581. These results do not establish performance on municipal cameras. The data contains other primates and lacks verified empty scenes.
 
 - [Kaggle training notebook](https://www.kaggle.com/code/johanpaudel005/monkey-detection-v1/edit)

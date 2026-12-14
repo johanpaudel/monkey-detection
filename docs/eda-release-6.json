@@ -1,0 +1,483 @@
+{
+  "all": {
+    "images": 7548,
+    "positives": 3622,
+    "backgrounds": 3926,
+    "boxes": 5265,
+    "below_1pct": 463,
+    "below_quarter_pct": 57,
+    "median_area": 0.108444,
+    "multi_animal": 860,
+    "drafts": 944,
+    "positive_images_by_species": {
+      "Semnopithecus schistaceus": 285,
+      "Macaca mulatta": 618,
+      "unspecified": 1698,
+      "Macaca assamensis": 352,
+      "Semnopithecus entellus": 2,
+      "Macaca nemestrina": 500,
+      "Macaca fascicularis": 5,
+      "Macaca arctoides": 107,
+      "Semnopithecus hector": 55
+    },
+    "by_source": {
+      "crop": 272,
+      "observation": 881,
+      "field": 498,
+      "intruder": 1035,
+      "openimages": 1612,
+      "WCS": 1212,
+      "ZooD": 8,
+      "wikimedia": 243,
+      "kyoto_oid": 412,
+      "small": 440,
+      "PriMAT": 211,
+      "legacy": 724
+    }
+  },
+  "default": {
+    "images": 6935,
+    "positives": 3009,
+    "backgrounds": 3926,
+    "boxes": 4222,
+    "below_1pct": 338,
+    "below_quarter_pct": 43,
+    "median_area": 0.132443,
+    "multi_animal": 635,
+    "drafts": 542,
+    "positive_images_by_species": {
+      "Semnopithecus schistaceus": 58,
+      "Macaca mulatta": 546,
+      "unspecified": 1665,
+      "Macaca assamensis": 116,
+      "Semnopithecus entellus": 2,
+      "Macaca nemestrina": 500,
+      "Macaca fascicularis": 5,
+      "Macaca arctoides": 107,
+      "Semnopithecus hector": 10
+    },
+    "by_source": {
+      "crop": 272,
+      "observation": 479,
+      "field": 498,
+      "intruder": 1035,
+      "openimages": 1612,
+      "WCS": 1212,
+      "ZooD": 8,
+      "wikimedia": 243,
+      "kyoto_oid": 412,
+      "small": 440,
+      "legacy": 724
+    }
+  },
+  "splits": {
+    "test": {
+      "images": 1364,
+      "positives": 233,
+      "backgrounds": 1131,
+      "boxes": 321,
+      "below_1pct": 102,
+      "below_quarter_pct": 18,
+      "median_area": 0.081193,
+      "multi_animal": 53,
+      "drafts": 0,
+      "positive_images_by_species": {
+        "Semnopithecus schistaceus": 31,
+        "Macaca mulatta": 32,
+        "unspecified": 84,
+        "Macaca assamensis": 16,
+        "Semnopithecus entellus": 2,
+        "Macaca nemestrina": 55,
+        "Macaca fascicularis": 4,
+        "Macaca arctoides": 9
+      },
+      "by_source": {
+        "crop": 38,
+        "observation": 69,
+        "field": 42,
+        "intruder": 1035,
+        "openimages": 26,
+        "WCS": 154
+      }
+    },
+    "valid": {
+      "images": 553,
+      "positives": 267,
+      "backgrounds": 286,
+      "boxes": 477,
+      "below_1pct": 49,
+      "below_quarter_pct": 2,
+      "median_area": 0.10489,
+      "multi_animal": 98,
+      "drafts": 0,
+      "positive_images_by_species": {
+        "Macaca mulatta": 80,
+        "Semnopithecus schistaceus": 5,
+        "Macaca assamensis": 21,
+        "Semnopithecus hector": 2,
+        "unspecified": 83,
+        "Macaca nemestrina": 58,
+        "Macaca arctoides": 18
+      },
+      "by_source": {
+        "ZooD": 8,
+        "crop": 40,
+        "observation": 81,
+        "wikimedia": 21,
+        "field": 37,
+        "kyoto_oid": 38,
+        "openimages": 51,
+        "small": 136,
+        "WCS": 141
+      }
+    },
+    "research": {
+      "images": 613,
+      "positives": 613,
+      "backgrounds": 0,
+      "boxes": 1043,
+      "below_1pct": 125,
+      "below_quarter_pct": 14,
+      "median_area": 0.043403,
+      "multi_animal": 225,
+      "drafts": 402,
+      "positive_images_by_species": {
+        "Semnopithecus schistaceus": 227,
+        "Macaca mulatta": 72,
+        "Semnopithecus hector": 45,
+        "unspecified": 33,
+        "Macaca assamensis": 236
+      },
+      "by_source": {
+        "observation": 402,
+        "PriMAT": 211
+      }
+    },
+    "train": {
+      "images": 5018,
+      "positives": 2509,
+      "backgrounds": 2509,
+      "boxes": 3424,
+      "below_1pct": 187,
+      "below_quarter_pct": 23,
+      "median_area": 0.140139,
+      "multi_animal": 484,
+      "drafts": 542,
+      "positive_images_by_species": {
+        "Macaca assamensis": 79,
+        "Semnopithecus schistaceus": 22,
+        "Macaca mulatta": 434,
+        "Semnopithecus hector": 8,
+        "unspecified": 1498,
+        "Macaca nemestrina": 387,
+        "Macaca arctoides": 80,
+        "Macaca fascicularis": 1
+      },
+      "by_source": {
+        "crop": 194,
+        "observation": 329,
+        "wikimedia": 222,
+        "field": 419,
+        "kyoto_oid": 374,
+        "legacy": 724,
+        "openimages": 1535,
+        "small": 304,
+        "WCS": 917
+      }
+    }
+  },
+  "crop_raiding_proportions": {
+    "train": {
+      "rhesus": 434,
+      "assamese": 79,
+      "langur": 30,
+      "total": 543,
+      "pct": {
+        "rhesus": 79.93,
+        "assamese": 14.55,
+        "langur": 5.52
+      }
+    },
+    "valid": {
+      "rhesus": 80,
+      "assamese": 21,
+      "langur": 7,
+      "total": 108,
+      "pct": {
+        "rhesus": 74.07,
+        "assamese": 19.44,
+        "langur": 6.48
+      }
+    },
+    "train_valid": {
+      "rhesus": 514,
+      "assamese": 100,
+      "langur": 37,
+      "total": 651,
+      "pct": {
+        "rhesus": 78.96,
+        "assamese": 15.36,
+        "langur": 5.68
+      }
+    },
+    "test": {
+      "rhesus": 32,
+      "assamese": 16,
+      "langur": 33,
+      "total": 81,
+      "pct": {
+        "rhesus": 39.51,
+        "assamese": 19.75,
+        "langur": 40.74
+      }
+    },
+    "default": {
+      "rhesus": 546,
+      "assamese": 116,
+      "langur": 70,
+      "total": 732,
+      "pct": {
+        "rhesus": 74.59,
+        "assamese": 15.85,
+        "langur": 9.56
+      }
+    }
+  },
+  "sources": {
+    "PriMAT": {
+      "images": 211,
+      "positives": 211,
+      "backgrounds": 0,
+      "boxes": 590,
+      "below_1pct": 124,
+      "below_quarter_pct": 14,
+      "median_area": 0.023417,
+      "multi_animal": 181,
+      "drafts": 0,
+      "positive_images_by_species": {
+        "Macaca assamensis": 211
+      },
+      "by_source": {
+        "PriMAT": 211
+      }
+    },
+    "WCS": {
+      "images": 1212,
+      "positives": 624,
+      "backgrounds": 588,
+      "boxes": 858,
+      "below_1pct": 237,
+      "below_quarter_pct": 27,
+      "median_area": 0.030217,
+      "multi_animal": 140,
+      "drafts": 0,
+      "positive_images_by_species": {
+        "Macaca nemestrina": 500,
+        "Macaca fascicularis": 5,
+        "Macaca assamensis": 10,
+        "Macaca arctoides": 107,
+        "Macaca mulatta": 2
+      },
+      "by_source": {
+        "WCS": 1212
+      }
+    },
+    "ZooD": {
+      "images": 8,
+      "positives": 8,
+      "backgrounds": 0,
+      "boxes": 21,
+      "below_1pct": 0,
+      "below_quarter_pct": 0,
+      "median_area": 0.081881,
+      "multi_animal": 8,
+      "drafts": 0,
+      "positive_images_by_species": {
+        "Macaca mulatta": 8
+      },
+      "by_source": {
+        "ZooD": 8
+      }
+    },
+    "crop": {
+      "images": 272,
+      "positives": 0,
+      "backgrounds": 272,
+      "boxes": 0,
+      "below_1pct": 0,
+      "below_quarter_pct": 0,
+      "median_area": null,
+      "multi_animal": 0,
+      "drafts": 0,
+      "positive_images_by_species": {},
+      "by_source": {
+        "crop": 272
+      }
+    },
+    "field": {
+      "images": 498,
+      "positives": 0,
+      "backgrounds": 498,
+      "boxes": 0,
+      "below_1pct": 0,
+      "below_quarter_pct": 0,
+      "median_area": null,
+      "multi_animal": 0,
+      "drafts": 0,
+      "positive_images_by_species": {},
+      "by_source": {
+        "field": 498
+      }
+    },
+    "intruder": {
+      "images": 1035,
+      "positives": 84,
+      "backgrounds": 951,
+      "boxes": 97,
+      "below_1pct": 0,
+      "below_quarter_pct": 0,
+      "median_area": 0.473734,
+      "multi_animal": 11,
+      "drafts": 0,
+      "positive_images_by_species": {
+        "unspecified": 84
+      },
+      "by_source": {
+        "intruder": 1035
+      }
+    },
+    "kyoto_oid": {
+      "images": 412,
+      "positives": 412,
+      "backgrounds": 0,
+      "boxes": 697,
+      "below_1pct": 1,
+      "below_quarter_pct": 0,
+      "median_area": 0.206437,
+      "multi_animal": 145,
+      "drafts": 0,
+      "positive_images_by_species": {
+        "unspecified": 412
+      },
+      "by_source": {
+        "kyoto_oid": 412
+      }
+    },
+    "legacy": {
+      "images": 724,
+      "positives": 724,
+      "backgrounds": 0,
+      "boxes": 972,
+      "below_1pct": 72,
+      "below_quarter_pct": 13,
+      "median_area": 0.15502,
+      "multi_animal": 126,
+      "drafts": 0,
+      "positive_images_by_species": {
+        "unspecified": 724
+      },
+      "by_source": {
+        "legacy": 724
+      }
+    },
+    "observation": {
+      "images": 881,
+      "positives": 881,
+      "backgrounds": 0,
+      "boxes": 1023,
+      "below_1pct": 24,
+      "below_quarter_pct": 3,
+      "median_area": 0.140553,
+      "multi_animal": 104,
+      "drafts": 723,
+      "positive_images_by_species": {
+        "Semnopithecus schistaceus": 281,
+        "Macaca mulatta": 413,
+        "Macaca assamensis": 105,
+        "Semnopithecus entellus": 2,
+        "Semnopithecus hector": 45,
+        "unspecified": 35
+      },
+      "by_source": {
+        "observation": 881
+      }
+    },
+    "openimages": {
+      "images": 1612,
+      "positives": 318,
+      "backgrounds": 1294,
+      "boxes": 365,
+      "below_1pct": 1,
+      "below_quarter_pct": 0,
+      "median_area": 0.278419,
+      "multi_animal": 44,
+      "drafts": 0,
+      "positive_images_by_species": {
+        "unspecified": 314,
+        "Macaca mulatta": 4
+      },
+      "by_source": {
+        "openimages": 1612
+      }
+    },
+    "small": {
+      "images": 440,
+      "positives": 117,
+      "backgrounds": 323,
+      "boxes": 345,
+      "below_1pct": 3,
+      "below_quarter_pct": 0,
+      "median_area": 0.140198,
+      "multi_animal": 51,
+      "drafts": 0,
+      "positive_images_by_species": {
+        "unspecified": 117
+      },
+      "by_source": {
+        "small": 440
+      }
+    },
+    "wikimedia": {
+      "images": 243,
+      "positives": 243,
+      "backgrounds": 0,
+      "boxes": 297,
+      "below_1pct": 1,
+      "below_quarter_pct": 0,
+      "median_area": 0.180012,
+      "multi_animal": 50,
+      "drafts": 221,
+      "positive_images_by_species": {
+        "Macaca mulatta": 191,
+        "Macaca assamensis": 26,
+        "Semnopithecus hector": 10,
+        "unspecified": 12,
+        "Semnopithecus schistaceus": 4
+      },
+      "by_source": {
+        "wikimedia": 243
+      }
+    }
+  },
+  "cameras": {
+    "day_distractor": 345,
+    "night_macaca_r5": 21,
+    "small_border_r5": 86,
+    "distant_proxy": 53,
+    "night_proxy": 8,
+    "night_distractor": 243,
+    "local_species_abroad": 12,
+    "medium_proxy": 414,
+    "tiny_proxy": 30
+  },
+  "camera_locations": 654,
+  "video_clips": 24,
+  "observations": {
+    "Range-wide": 125,
+    "Regional": 285,
+    "Nepal": 408,
+    "Pokhara vicinity": 25,
+    "field report": 6,
+    "Kaski search area": 32
+  }
+}

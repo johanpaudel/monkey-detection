@@ -1,13 +1,15 @@
 # Local data guide
 
-Open [the local gallery](unified/review.html) and choose **Coverage → Monkeys only** for annotated positives or **Coverage → New in release 5** for Release 5 additions. Read [the release 5 summary](../docs/release-5.md) and [the release 4 report](../docs/eda-release-4-report.md). The single active entry point is `unified/data.yaml`. Only this guide belongs in version control under `data/`.
+Use **`unified/`** for the full local dataset. Open [the gallery](unified/review.html) and choose **Coverage → New monkey images** for new positives or **Monkeys only** for all positives. The only active configuration is [unified/data.yaml](unified/data.yaml). See the [release report](../docs/release-6.md) and [EDA](../docs/eda-release-6.svg). Only this guide is versioned under `data/`.
 
 | Folder | Contents |
 |---|---|
-| `unified/` | `4,864` pairs in one manifest (`4,251` in `data.yaml`: `2,233` train, `558` validation, `1,460` test; `0` unreviewed drafts in validation/test). The `613` noncommercial `research` examples remain outside `data.yaml`. |
-| `raw/` | Release 1–4 snapshots (`release-1/` through `release-4/`), `field_collection/` sources and photo reviews, `expansion/` downloads (`wcs_r5/`, `assamese_r5/`), conservation downloads including PriMAT, original Roboflow splits in `legacy/`, Kyoto and field subsets, and public indexes. Keep intact. |
+| `unified/` | 7,548 image–label pairs. The active configuration selects 5,018 train, 553 validation and 1,364 test images. A further 613 research images are excluded. |
+| `raw/` | Archived releases 1–5, original sources, indexes and the frozen release 6 candidate files in `expansion/r6/`. These support review and rebuilding. |
 | `review/` | Nepal and farm images, attribution records and provisional Nepal rectangles. Unboxed images must never become empty labels by default. |
 | `research/` | Source-specific curation inputs and their credits, including WCS, PriMAT and `checks/`. Use the active manifest for final splits and counts. |
-| `cache/` | Intermediate screening decisions, contact sheets (`r5_sheets/`), Stage-1 filtered manifests, and verification caches. |
+| `cache/` | Contact sheets, feature caches, staging area and optional filtered training lists. |
 
-Run `python -B scripts/unify.py verify` from the project root to verify SHA-256 digests, EXIF orientation `1`, geometry bounds, duplicate-box checks, and split/license isolation across all `4,864` records.
+An empty label is intentional for a screened background. Animals, fields and other distractions help test false alarms. The detector has one target class, `monkey`. Training has 2,509 positives and 2,509 backgrounds. The evaluation splits keep their own prevalence.
+
+Run `python -B scripts/unify.py verify` from the project root to check hashes, EXIF orientation, image and label correspondence, box geometry and split isolation across all 7,548 records. Run `python -B scripts/eda_release6.py` to repeat the release-specific checks, including photographer overlap and class balance.

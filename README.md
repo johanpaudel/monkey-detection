@@ -4,13 +4,13 @@ An early prototype for detecting monkeys in images and camera footage. The inten
 
 ## Current status
 
-**Dataset review in progress.** The [release 4 report](docs/release-4.md) covers 4,973 local image–label pairs, including 41 newly added Nepal camera-trap photos. Open the [local gallery](data/unified/review.html) to filter by scene or view the [data guide](data/README.md).
+**Dataset release 6** contains 7,548 image–label pairs. Training has 2,509 images with monkeys and 2,509 backgrounds. See the [release report](docs/release-6.md), [EDA dashboard](docs/eda-release-6.svg) and [local data guide](data/README.md).
 
-Use `data/unified/data.yaml` as the only active configuration. It selects 4,360 images across train, validation and test. The 613 research images share the manifest and stay outside those splits. Draft annotations still need independent review. Raw and processed images stay outside Git.
+Use `data/unified/data.yaml` for the active dataset. It selects 6,935 training, validation and test images. The 613 noncommercial research images stay separate. Open the [offline gallery](data/unified/review.html) on the machine holding the images to review boxes. Images stay outside Git. Draft training boxes still need independent review.
 
 See the [Pokhara research and pilot methodology](docs/pokhara-methodology.md) for dataset sources, camera selection, independent evaluation and proposed deployment criteria.
 
-The first YOLO26n pilot was trained for 10 epochs on Roboflow Monkey v2. On its 243 held-out images, precision was 0.902, recall 0.847, mAP@50 was 0.909, and mAP@50–95 was 0.581. These results do not establish performance on municipal cameras. The data contains other primates and lacks verified empty scenes.
+The first YOLO26n pilot was trained for 10 epochs on Roboflow Monkey v2. On its 243 held-out images, precision was 0.902, recall 0.847, mAP@50 was 0.909, and mAP@50–95 was 0.581. These results do not establish performance on municipal cameras. That pilot dataset contains other primates and lacks verified empty scenes.
 
 - [Kaggle training notebook](https://www.kaggle.com/code/johanpaudel005/monkey-detection-v1/edit)
 - [Source dataset](https://universe.roboflow.com/aaa-bpy7y/monkey-8wuhp/dataset/2)

@@ -4,9 +4,9 @@ An early prototype for detecting monkeys in images and camera footage. The inten
 
 ## Current status
 
-**Dataset release 6** contains 7,548 image–label pairs. Training has 2,509 images with monkeys and 2,509 backgrounds. See the [release report](docs/release-6.md), [EDA dashboard](docs/eda-release-6.svg) and [local data guide](data/README.md).
+**Dataset release 6** contains 7,548 image–label pairs. The default training list contains 2,509 monkey images, 470 hard negatives and 157 easy negatives (approximately 80/15/5). See the [release report](docs/release-6.md), [EDA dashboard](docs/eda-release-6.svg) and [local data guide](data/README.md).
 
-Use `data/unified/data.yaml` for the active dataset. It selects 6,935 training, validation and test images. The 613 noncommercial research images stay separate. Open the [offline gallery](data/unified/review.html) on the machine holding the images to review boxes. Images stay outside Git. Draft training boxes still need independent review.
+Use `data/unified/data.yaml` for the active dataset. It selects 5,053 training, validation and test images. The 613 noncommercial research images stay separate. Open the [offline gallery](data/unified/review.html) on the machine holding the images to review boxes. Images stay outside Git. Draft training boxes still need independent review.
 
 See the [Pokhara research and pilot methodology](docs/pokhara-methodology.md) for dataset sources, camera selection, independent evaluation and proposed deployment criteria.
 

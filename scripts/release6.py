@@ -13,6 +13,7 @@ from urllib.parse import urlsplit
 from PIL import Image, ImageStat
 
 import unify
+import training_mix
 from fetch_release6 import ROOT, TMP, PREVIOUS
 from review_page import write_page
 
@@ -232,7 +233,7 @@ def build():
     with (STAGE/"manifest.jsonl").open("w",encoding="utf8") as f:
         for r in combined:
             print(json.dumps(r),file=f)
-    (STAGE/"data.yaml").write_text(unify.CONFIG)
+    training_mix.install(STAGE, combined)
     (STAGE/"eda.json").write_text(json.dumps(unify.summary(combined),indent=2)+"\n")
     (STAGE/"duplicates.json").write_text(json.dumps(dict(
         prior="data/raw/release-5/duplicates.json",filtered=skipped,quarantine=excluded,

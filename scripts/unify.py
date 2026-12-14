@@ -621,7 +621,13 @@ def build(dest):
 def verify(dest):
     rows = list(records(dest/"manifest.jsonl"))
     validate(rows)
-    if not rows or dedup(rows)[1] or read(dest/"eda.json")!=summary(rows) or (dest/"data.yaml").read_text()!=CONFIG:
+    config = CONFIG
+    if any(r.get("release") == 6 for r in rows):
+        import training_mix
+        config = training_mix.CONFIG
+        if (dest/"train.txt").read_text(encoding="utf8") != training_mix.training_text(rows):
+            raise ValueError("Training selection mismatch")
+    if not rows or dedup(rows)[1] or read(dest/"eda.json")!=summary(rows) or (dest/"data.yaml").read_text()!=config:
         raise ValueError("Manifest, config or statistics mismatch")
     for split in SPLITS:
         names = {r["uid"] for r in rows if r["split"]==split}

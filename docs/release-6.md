@@ -6,6 +6,19 @@ Release 6 adds **1,071 monkey images and 1,717 backgrounds** for training. It se
 
 ![Release 6 training balance, source contributions and coverage](eda-release-6.svg)
 
+## Active training selection
+
+The current training configuration reads `train.txt`. The inventory table, EDA dashboard and historical comparison below describe the original pool before sampling.
+
+| Selection | Monkey | Hard negatives | Easy negatives | Total |
+|---|---:|---:|---:|---:|
+| Default | 2,509 | 470 | 157 | 3,136 |
+| Without legacy images | 1,650 | 310 | 103 | 2,063 |
+
+Both lists approximate 80/15/5 with whole images. Scene tags estimate difficulty. Animal, person and wildlife camera distractors count as hard negatives. Fields, crops and building-only tags count as easy negatives. These categories have yet to be validated against detector errors. The default list keeps every training positive and leaves 1,882 background images in reserve. The validation and test splits are unchanged.
+
+Run `python -B scripts/training_mix.py` from the project root to regenerate the default list. Both Stage 1 modes apply the same ratios after any requested exclusions.
+
 ## What to use
 
 Use `data/unified/data.yaml` locally. Open `data/unified/review.html`, then choose **Coverage → New monkey images** to inspect the additions. Choose **Draft annotations** to audit provisional labels. The [prior release](release-5.md) remains available locally at `data/raw/release-5/`.
@@ -18,7 +31,7 @@ Use `data/unified/data.yaml` locally. Open `data/unified/review.html`, then choo
 | Research only | 613 | 0 | 613 | 1,043 |
 | **All** | **3,622** | **3,926** | **7,548** | **5,265** |
 
-One detection class, `monkey`, covers all target boxes. Empty labels represent screened backgrounds, including fields, people, dogs and livestock. Training uses a 1∶1 image ratio without repeating examples. Validation and test keep the distribution of surviving records for measuring misses and false alarms. Research records remain outside the 6,935 images selected by the active configuration.
+One detection class, `monkey`, covers all target boxes. Empty labels represent screened backgrounds, including fields, people, dogs and livestock. The archived training pool uses a 1∶1 image ratio without repeating examples. Validation and test keep the distribution of surviving records for measuring misses and false alarms. Research records remain outside the 6,935 non-research records.
 
 ## Where the additions came from
 
@@ -42,7 +55,7 @@ The new WCS imagery supplies wildlife examples. Only four new positive frames ha
 - Training images containing monkeys with mean brightness below 55 increased from 16 to 51. Boxes below 1% of image area increased from 181 to 187. Only 21 boxes fall below 32 pixels in height after scaling to a 640-pixel input, unchanged since release 5. Edge coverage fell from 7.59% to 5.46% of training boxes. These gaps matter for distant and newly entering monkeys.
 - Seven active images had a brightness standard deviation under 10 at 64 × 64 pixels. Visual inspection showed six dark wildlife backgrounds and a bird against uniform sky. All seven remain as negatives. One additional low-contrast monkey image is confined to research.
 
-## Species mix and training views
+## Species mix and original training pools
 
 Only 543 of the 2,509 training positives carry one of the three regional target tags. The rest include other macaques and unassigned species. Species tags describe images. They cannot establish the local population or encounter rate.
 
@@ -51,7 +64,7 @@ Only 543 of the 2,509 training positives carry one of the three regional target 
 | All training data | 2,509 | 2,509 | 434 | 79 | 30 |
 | Optional view without legacy images | 1,650 | 1,650 | 303 | 79 | 26 |
 
-The optional view omits 724 legacy images with distorted proportions. It caps newly added regional species examples against the [release 5 sampling target](release-5.md) and selects backgrounds deterministically. Among those 408 tagged positives the shares are 74.26%, 19.36% and 6.37%. The complete training set has corresponding shares of 79.93%, 14.55% and 5.52%. The filtered view uses a list of paths into the same unified directory.
+The optional view omits 724 legacy images with distorted proportions. It caps newly added regional species examples against the [release 5 sampling target](release-5.md) and selects backgrounds deterministically. Among those 408 tagged positives the shares are 74.26%, 19.36% and 6.37%. The complete training set has corresponding shares of 79.93%, 14.55% and 5.52%. The current filtered view retains these positives and uses a list of paths into the same unified directory.
 
 ## Repeat the audit
 

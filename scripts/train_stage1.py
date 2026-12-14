@@ -6,6 +6,7 @@ import sys
 from pathlib import Path
 
 import numpy as np
+import training_mix
 
 
 def load_simple_yaml(path: Path) -> dict:
@@ -43,7 +44,7 @@ def apply_ir_lowlight_augment(
     return np.clip(out * 255.0, 0.0, 255.0).astype(np.uint8)
 
 
-def balance_filtered_training(rows: list[dict]) -> list[dict]:
+def balance_filtered_training(rows: list[dict], *, inventory=False) -> list[dict]:
     """Preserve the release 5 sampling target in the optional no-legacy view."""
     def order(r):
         return hashlib.sha256(r["uid"].encode()).digest()
@@ -64,7 +65,9 @@ def balance_filtered_training(rows: list[dict]) -> list[dict]:
             removable.sort(key=lambda r:(len(r["boxes"])>1, -min(b[2]*b[3] for b in r["boxes"]), order(r)))
             omit.update(r["uid"] for r in removable[:max(0,len(group)-target)])
     positives = [r for r in positives if r["uid"] not in omit]
-    # Seed-independent sampling of the majority side, without copies or repeats.
+    if inventory:
+        return positives + negatives
+    # Historical release 6 comparison used by the original EDA.
     n = min(len(negatives),len(positives))
     return sorted(positives,key=order)[:n] + sorted(negatives,key=order)[:n]
 
@@ -84,9 +87,12 @@ def write_filtered_dataset_yaml(
     ]
     if not train_rows:
         raise ValueError("No eligible training rows remaining after filtering")
-    balanced = "legacy" in excluded and any(r.get("release")==6 for r in train_rows)
+    sampled = any(r.get("release") == 6 for r in train_rows)
+    balanced = "legacy" in excluded and sampled
     if balanced:
-        train_rows = balance_filtered_training(train_rows)
+        train_rows = balance_filtered_training(train_rows, inventory=True)
+    if sampled:
+        train_rows = training_mix.sample(train_rows)
 
     out_dir.mkdir(parents=True, exist_ok=True)
     train_txt = out_dir / "train_filtered.txt"
@@ -120,6 +126,9 @@ def write_filtered_dataset_yaml(
         "square_pct": round(100.0 * square_n / len(train_rows), 2),
         "yaml_path": str(yaml_path),
     }
+    if sampled:
+        stats["hard_negatives"] = sum(training_mix.category(r) == "hard" for r in train_rows)
+        stats["easy_negatives"] = sum(training_mix.category(r) == "easy" for r in train_rows)
     return yaml_path, stats
 
 

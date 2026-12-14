@@ -4,7 +4,7 @@ import unittest
 from pathlib import Path
 from unittest.mock import patch
 
-from monkey_detector.cli import detections, resolve_source
+from monkey_detector.cli import TemporalAlertFilter, detections, filter_boxes_by_roi, parse_roi, resolve_source
 
 
 class SourceTests(unittest.TestCase):
@@ -38,6 +38,22 @@ class RecordTests(unittest.TestCase):
         result = type("Result", (), {"boxes": [], "names": {0: "monkey"}})()
         self.assertEqual(detections(result, frame_index=7),
                          {"detections": [], "count": 0, "frame_index": 7})
+
+    def test_roi_filtering_and_temporal_alert_cooldown(self):
+        roi = parse_roi("0.0,0.5;1.0,0.5;1.0,1.0;0.0,1.0")
+        objs = [
+            {"xyxy": [10, 10, 40, 40], "confidence": 0.9},   # bottom y=40 outside [50..100]
+            {"xyxy": [20, 60, 50, 95], "confidence": 0.85},  # bottom y=95 inside [50..100]
+        ]
+        kept = filter_boxes_by_roi(objs, roi, 100, 100)
+        self.assertEqual(len(kept), 1)
+        self.assertEqual(kept[0]["xyxy"], [20, 60, 50, 95])
+
+        filt = TemporalAlertFilter(min_hits=2, window=3, cooldown_seconds=10.0)
+        self.assertFalse(filt.update(True, 1.0))
+        self.assertTrue(filt.update(True, 2.0))
+        self.assertFalse(filt.update(True, 5.0))   # blocked by 10s cooldown
+        self.assertTrue(filt.update(True, 12.5))   # cooldown elapsed
 
 
 if __name__ == "__main__":

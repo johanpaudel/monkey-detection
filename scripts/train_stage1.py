@@ -1,5 +1,6 @@
 """Configure and launch Stage-1 training without exposing NC research data."""
 import argparse
+import hashlib
 import json
 import sys
 from pathlib import Path
@@ -42,6 +43,32 @@ def apply_ir_lowlight_augment(
     return np.clip(out * 255.0, 0.0, 255.0).astype(np.uint8)
 
 
+def balance_filtered_training(rows: list[dict]) -> list[dict]:
+    """Preserve the release 5 sampling target in the optional no-legacy view."""
+    def order(r):
+        return hashlib.sha256(r["uid"].encode()).digest()
+
+    positives = [r for r in rows if r["boxes"]]
+    negatives = [r for r in rows if not r["boxes"]]
+    if not positives or not negatives:
+        raise ValueError("Training requires both monkey images and backgrounds")
+    # Cap only the newly added, nonlocal, tagged examples. All images remain
+    # available in the unified dataset. Unknown species stay unknown.
+    n = sum(r.get("species") == "Macaca assamensis" for r in positives)
+    omit = set()
+    if n:
+        for prefix, target in (("Macaca mulatta", round(23*n/6)),
+                               ("Semnopithecus ", round(2*n/6))):
+            group = [r for r in positives if r.get("species","").startswith(prefix)]
+            removable = [r for r in group if r.get("release")==6 and r.get("region")=="Regional"]
+            removable.sort(key=lambda r:(len(r["boxes"])>1, -min(b[2]*b[3] for b in r["boxes"]), order(r)))
+            omit.update(r["uid"] for r in removable[:max(0,len(group)-target)])
+    positives = [r for r in positives if r["uid"] not in omit]
+    # Seed-independent sampling of the majority side, without copies or repeats.
+    n = min(len(negatives),len(positives))
+    return sorted(positives,key=order)[:n] + sorted(negatives,key=order)[:n]
+
+
 def write_filtered_dataset_yaml(
     unified_dir: Path,
     out_dir: Path,
@@ -57,6 +84,9 @@ def write_filtered_dataset_yaml(
     ]
     if not train_rows:
         raise ValueError("No eligible training rows remaining after filtering")
+    balanced = "legacy" in excluded and any(r.get("release")==6 for r in train_rows)
+    if balanced:
+        train_rows = balance_filtered_training(train_rows)
 
     out_dir.mkdir(parents=True, exist_ok=True)
     train_txt = out_dir / "train_filtered.txt"
@@ -82,6 +112,9 @@ def write_filtered_dataset_yaml(
     square_n = sum(1 for r in train_rows if 0.98 <= (r["width"] / max(1, r["height"])) <= 1.02)
     stats = {
         "train_images": len(train_rows),
+        "monkey_images": sum(bool(r.get("boxes")) for r in train_rows),
+        "background_images": sum(not r.get("boxes") for r in train_rows),
+        "balanced_no_legacy": balanced,
         "excluded_sources": sorted(excluded),
         "square_images": square_n,
         "square_pct": round(100.0 * square_n / len(train_rows), 2),

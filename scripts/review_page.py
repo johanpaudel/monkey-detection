@@ -34,6 +34,8 @@ dialog::backdrop{background:#101f1dd9}dialog svg{height:76vh}dialog div{margin-t
 <label>Source<select id="source"><option value="">All sources</option></select></label>
 <label>Species tag<select id="species"><option value="">All tags</option></select></label>
 <label>Coverage<select id="coverage"><option value="">All scenes</option>
+<option value="added6">New in release 6</option><option value="positive6">New monkey images</option>
+<option value="negative6">New backgrounds</option>
 <option value="positive">Monkeys only</option><option value="added5">New in release 5</option><option value="added">New in release 4</option>
 <option value="cameras">Nepal camera traps</option><option value="temples">Nepal temple sites</option>
 <option value="kaski">Wider Kaski search</option><option value="dark">Night photos with monkeys</option>
@@ -59,7 +61,8 @@ function matches(r,s,src,tag,c){
  if(s==='default'?r.split==='research':s&&r.split!==s) return false
  if((src&&src!==r.source)||(tag&&tag!==r.species))return false
  return !c||({draft:r.annotation==='draft',tiny:r.small>0,night:r.context.startsWith('night'),
- positive:r.boxes.length>0,added:r.release===4,added5:r.release===5,cameras:r.context==='camera_series',
+ positive:r.boxes.length>0,added:r.release===4,added5:r.release===5,added6:r.release===6,
+ positive6:r.release===6&&r.boxes.length>0,negative6:r.release===6&&!r.boxes.length,cameras:r.context==='camera_series',
  temples:!!r.site,kaski:r.region==='Kaski search area',dark:r.context==='night_visible',
  ploughed:r.context==='ploughed_field',
  farm:['crop','field'].includes(r.source)||r.context==='farms'||/farm|field|crop/.test(r.context),local:r.region==='Pokhara vicinity',
@@ -132,7 +135,10 @@ def write_page(folder):
     rows.sort(key=lambda r:(r["region"]!="Pokhara vicinity",r["annotation"]!="draft",r["uid"]))
     data = json.dumps(rows,separators=(",",":")).replace("<","\\u003c")
     page = PAGE
-    if any(r.get("release")==5 for r in rows):
+    if any(r.get("release")==6 for r in rows):
+        page = page.replace("03</small>","06</small>").replace(
+            "</header>",'<a href="../raw/field_collection/catalog.html">Browse release 4 source photos</a></header>')
+    elif any(r.get("release")==5 for r in rows):
         page = page.replace("03</small>","05</small>").replace(
             "</header>",'<a href="../raw/field_collection/catalog.html">Browse the new source photos</a></header>')
     elif any(r.get("release")==4 for r in rows):

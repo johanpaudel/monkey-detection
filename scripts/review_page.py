@@ -25,7 +25,7 @@ dialog::backdrop{background:#101f1dd9}dialog svg{height:76vh}dialog div{margin-t
 #gallery button:hover{background:#d9ece1}#gallery button:focus-visible{outline-offset:-4px}
 </style>
 <main>
-<header><small>Pokhara &nbsp; / &nbsp; Private development dataset &nbsp; / &nbsp; 02</small>
+<header><small>Pokhara &nbsp; / &nbsp; Private development dataset &nbsp; / &nbsp; 03</small>
 <h1>Monkey detection review</h1>
 <p>Select an image to inspect its boxes and attribution. Counts measure images and annotations. A small box occupies less than 1% of its frame. Research records are outside the default configuration.</p></header>
 <div class="filters">
@@ -34,6 +34,10 @@ dialog::backdrop{background:#101f1dd9}dialog svg{height:76vh}dialog div{margin-t
 <label>Source<select id="source"><option value="">All sources</option></select></label>
 <label>Species tag<select id="species"><option value="">All tags</option></select></label>
 <label>Coverage<select id="coverage"><option value="">All scenes</option>
+<option value="positive">Monkeys only</option><option value="added5">New in release 5</option><option value="added">New in release 4</option>
+<option value="cameras">Nepal camera traps</option><option value="temples">Nepal temple sites</option>
+<option value="kaski">Wider Kaski search</option><option value="dark">Night photos with monkeys</option>
+<option value="ploughed">Monkeys in ploughed field</option>
 <option value="draft">Draft annotations</option><option value="tiny">Small targets</option>
 <option value="night">Night candidates</option><option value="farm">Field and farm</option>
 <option value="local">Pokhara vicinity</option><option value="empty">Backgrounds</option>
@@ -55,7 +59,10 @@ function matches(r,s,src,tag,c){
  if(s==='default'?r.split==='research':s&&r.split!==s) return false
  if((src&&src!==r.source)||(tag&&tag!==r.species))return false
  return !c||({draft:r.annotation==='draft',tiny:r.small>0,night:r.context.startsWith('night'),
- farm:['crop','field'].includes(r.source)||r.context==='farms',local:r.region==='Pokhara vicinity',
+ positive:r.boxes.length>0,added:r.release===4,added5:r.release===5,cameras:r.context==='camera_series',
+ temples:!!r.site,kaski:r.region==='Kaski search area',dark:r.context==='night_visible',
+ ploughed:r.context==='ploughed_field',
+ farm:['crop','field'].includes(r.source)||r.context==='farms'||/farm|field|crop/.test(r.context),local:r.region==='Pokhara vicinity',
  empty:!r.boxes.length,multi:r.boxes.length>1})[c]
 }
 function show(r,expanded){
@@ -115,7 +122,7 @@ render()
 def write_page(folder):
     rows = []
     fields = ("uid","split","source","context","region","annotation","reference","credit",
-              "license","width","height","boxes")
+              "license","width","height","boxes","release","site")
     with (folder/"manifest.jsonl").open(encoding="utf8") as f:
         for r in map(json.loads, f):
             row = {k:r.get(k) for k in fields}
@@ -124,7 +131,14 @@ def write_page(folder):
             rows.append(row)
     rows.sort(key=lambda r:(r["region"]!="Pokhara vicinity",r["annotation"]!="draft",r["uid"]))
     data = json.dumps(rows,separators=(",",":")).replace("<","\\u003c")
-    (folder/"review.html").write_text(PAGE.replace("__RECORDS__",data),encoding="utf8")
+    page = PAGE
+    if any(r.get("release")==5 for r in rows):
+        page = page.replace("03</small>","05</small>").replace(
+            "</header>",'<a href="../raw/field_collection/catalog.html">Browse the new source photos</a></header>')
+    elif any(r.get("release")==4 for r in rows):
+        page = page.replace("03</small>","04</small>").replace(
+            "</header>",'<a href="../raw/field_collection/catalog.html">Browse the new source photos</a></header>')
+    (folder/"review.html").write_text(page.replace("__RECORDS__",data),encoding="utf8")
 
 
 if __name__=="__main__":

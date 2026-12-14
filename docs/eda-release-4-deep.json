@@ -1,0 +1,1404 @@
+{
+  "release": 4,
+  "release_progression": {
+    "release_1": {
+      "total_images": 4595,
+      "positives": 2939,
+      "backgrounds": 1656,
+      "boxes": 3878,
+      "train": 2766,
+      "valid": 698,
+      "test": 1131,
+      "research": 0
+    },
+    "release_2": {
+      "total_images": 4466,
+      "default_images": 4324,
+      "positives": 2655,
+      "backgrounds": 1811,
+      "boxes": 3700,
+      "below_1pct": 280,
+      "below_quarter_pct": 42,
+      "drafts": 178,
+      "train": 2275,
+      "valid": 742,
+      "test": 1307,
+      "research": 142
+    },
+    "release_3": {
+      "total_images": 4158,
+      "default_images": 4016,
+      "positives": 1914,
+      "backgrounds": 2244,
+      "boxes": 3188,
+      "below_1pct": 282,
+      "below_quarter_pct": 42,
+      "drafts": 291,
+      "train": 2444,
+      "valid": 260,
+      "test": 1312,
+      "research": 142
+    },
+    "release_4": {
+      "total_images": 4973,
+      "default_images": 4360,
+      "positives": 2729,
+      "backgrounds": 2244,
+      "boxes": 4321,
+      "below_1pct": 369,
+      "below_quarter_pct": 48,
+      "drafts": 1000,
+      "train": 2770,
+      "valid": 268,
+      "test": 1322,
+      "research": 613
+    }
+  },
+  "field_collection_funnel": {
+    "query_records_by_file": {
+      "inat": 408,
+      "regional": 196,
+      "temples": 333,
+      "night": 24,
+      "sites": 83
+    },
+    "downloaded_jpgs": 1025,
+    "yoloworld_processed": 1025,
+    "yoloworld_with_proposals": 629,
+    "reviewed_kept_candidates": 707,
+    "final_r4_additions_total": 815,
+    "final_r4_photos": 701,
+    "final_r4_primat_frames": 106,
+    "final_r4_boxes": 1133,
+    "final_r4_by_split": {
+      "train": 326,
+      "test": 10,
+      "valid": 8,
+      "research": 471
+    },
+    "final_r4_by_method": {
+      "YOLOWorld proposal": 427,
+      "manual": 282,
+      "PriMAT": 106
+    }
+  },
+  "splits_deep": {
+    "train": {
+      "images": 2770,
+      "positives": 1720,
+      "backgrounds": 1050,
+      "positive_pct": 62.09,
+      "boxes": 2639,
+      "boxes_per_positive": {
+        "1": 1258,
+        "2": 290,
+        "3_to_4": 118,
+        "5_plus": 54,
+        "max": 26
+      },
+      "image_geometry": {
+        "short_side_px": {
+          "p10": 272.0,
+          "p50": 640.0,
+          "p90": 1200.0
+        },
+        "long_side_px": {
+          "p10": 474.0,
+          "p50": 640.0,
+          "p90": 1600.0
+        },
+        "megapixels": {
+          "p10": 0.13,
+          "p50": 0.41,
+          "p90": 1.85
+        },
+        "square_ar": 1204,
+        "square_pct": 43.47,
+        "landscape": 1255,
+        "portrait": 311,
+        "widescreen_16_9_plus": 176
+      },
+      "box_geometry": {
+        "area_pct_quantiles": {
+          "p05": 1.06,
+          "p10": 2.03,
+          "p25": 5.6,
+          "p50": 15.2,
+          "p75": 28.22,
+          "p90": 44.58,
+          "p95": 56.93
+        },
+        "scale_bands": {
+          "tiny_lt_0_25pct": 15,
+          "small_0_25_to_1pct": 110,
+          "medium_1_to_10pct": 860,
+          "large_10_to_50pct": 1445,
+          "closeup_ge_50pct": 209
+        },
+        "box_aspect_ratio": {
+          "p10": 0.47,
+          "p50": 0.76,
+          "p90": 1.4
+        },
+        "edge_touching_boxes": 465,
+        "edge_touching_pct": 17.62,
+        "apparent_height_px_letterboxed": {
+          "640": {
+            "lt_16": 2,
+            "16_to_31": 8,
+            "32_to_63": 134,
+            "ge_64": 2495
+          },
+          "960": {
+            "lt_16": 1,
+            "16_to_31": 1,
+            "32_to_63": 34,
+            "ge_64": 2603
+          },
+          "1280": {
+            "lt_16": 1,
+            "16_to_31": 1,
+            "32_to_63": 8,
+            "ge_64": 2629
+          }
+        }
+      },
+      "spatial_distribution": {
+        "center_50pct_box_share": 79.39,
+        "outer_15pct_margin_share": 5.68,
+        "grid_3x3_counts": [
+          [
+            53,
+            106,
+            62
+          ],
+          [
+            314,
+            1510,
+            290
+          ],
+          [
+            69,
+            172,
+            63
+          ]
+        ]
+      },
+      "photometrics": {
+        "all": {
+          "count": 2770,
+          "luma": {
+            "p10": 79.28,
+            "p50": 115.59,
+            "p90": 151.52
+          },
+          "contrast_std": {
+            "p10": 28.46,
+            "p50": 45.66,
+            "p90": 64.12
+          },
+          "dark_below_55": 72,
+          "dark_pct": 2.6,
+          "monochrome_ir": 40,
+          "monochrome_pct": 1.44
+        },
+        "positives": {
+          "count": 1720,
+          "luma": {
+            "p10": 80.58,
+            "p50": 113.65,
+            "p90": 149.88
+          },
+          "contrast_std": {
+            "p10": 30.39,
+            "p50": 45.75,
+            "p90": 62.39
+          },
+          "dark_below_55": 15,
+          "dark_pct": 0.87,
+          "monochrome_ir": 23,
+          "monochrome_pct": 1.34
+        },
+        "backgrounds": {
+          "count": 1050,
+          "luma": {
+            "p10": 74.21,
+            "p50": 118.55,
+            "p90": 153.24
+          },
+          "contrast_std": {
+            "p10": 24.67,
+            "p50": 45.45,
+            "p90": 66.37
+          },
+          "dark_below_55": 57,
+          "dark_pct": 5.43,
+          "monochrome_ir": 17,
+          "monochrome_pct": 1.62
+        }
+      },
+      "annotations": {
+        "release-1": 1589,
+        "draft": 494,
+        "release-3": 170,
+        "MacaquePose": 101,
+        "OpenImages": 169,
+        "WCS": 247
+      },
+      "r4_methods": {
+        "pre-R4": 2444,
+        "YOLOWorld proposal": 214,
+        "manual": 112
+      },
+      "species": {
+        "Macaca mulatta": 538,
+        "Macaca assamensis": 75,
+        "Semnopithecus schistaceus": 40,
+        "unspecified": 971,
+        "Macaca nemestrina": 80,
+        "Macaca arctoides": 16
+      },
+      "sources": {
+        "ZooC": 168,
+        "crop": 272,
+        "observation": 269,
+        "wikimedia": 225,
+        "field": 245,
+        "kyoto_oid": 101,
+        "legacy": 724,
+        "openimages": 169,
+        "small": 350,
+        "WCS": 247
+      },
+      "contexts_top12": {
+        "": 724,
+        "agricultural": 245,
+        "rhesus": 168,
+        "regional_observation": 134,
+        "Swayambhunath": 129,
+        "openimages_macaque": 101,
+        "cat": 100,
+        "monkey": 90,
+        "dog": 86,
+        "night_distractor": 83,
+        "medium_proxy": 70,
+        "day_distractor": 68
+      },
+      "regions": {
+        "none": 2029,
+        "Range-wide": 125,
+        "Nepal": 233,
+        "idn": 186,
+        "lao": 61,
+        "Regional": 134,
+        "Kaski search area": 2
+      },
+      "sites": {
+        "Swayambhunath": 130,
+        "Pashupatinath": 43
+      },
+      "contributors": {
+        "attributed_images": 764,
+        "unique_contributors": 454,
+        "top1_images": 18,
+        "top5_images": 80,
+        "top5_share_of_attributed_pct": 10.47
+      }
+    },
+    "valid": {
+      "images": 268,
+      "positives": 117,
+      "backgrounds": 151,
+      "positive_pct": 43.66,
+      "boxes": 248,
+      "boxes_per_positive": {
+        "1": 46,
+        "2": 39,
+        "3_to_4": 25,
+        "5_plus": 7,
+        "max": 9
+      },
+      "image_geometry": {
+        "short_side_px": {
+          "p10": 296.0,
+          "p50": 683.0,
+          "p90": 1464.6
+        },
+        "long_side_px": {
+          "p10": 474.0,
+          "p50": 1024.0,
+          "p90": 1770.4
+        },
+        "megapixels": {
+          "p10": 0.14,
+          "p50": 0.7,
+          "p90": 2.31
+        },
+        "square_ar": 5,
+        "square_pct": 1.87,
+        "landscape": 225,
+        "portrait": 38,
+        "widescreen_16_9_plus": 30
+      },
+      "box_geometry": {
+        "area_pct_quantiles": {
+          "p05": 0.7,
+          "p10": 1.65,
+          "p25": 4.94,
+          "p50": 11.82,
+          "p75": 21.21,
+          "p90": 34.99,
+          "p95": 44.1
+        },
+        "scale_bands": {
+          "tiny_lt_0_25pct": 1,
+          "small_0_25_to_1pct": 20,
+          "medium_1_to_10pct": 80,
+          "large_10_to_50pct": 139,
+          "closeup_ge_50pct": 8
+        },
+        "box_aspect_ratio": {
+          "p10": 0.51,
+          "p50": 0.83,
+          "p90": 1.39
+        },
+        "edge_touching_boxes": 39,
+        "edge_touching_pct": 15.73,
+        "apparent_height_px_letterboxed": {
+          "640": {
+            "lt_16": 0,
+            "16_to_31": 2,
+            "32_to_63": 18,
+            "ge_64": 228
+          },
+          "960": {
+            "lt_16": 0,
+            "16_to_31": 0,
+            "32_to_63": 5,
+            "ge_64": 243
+          },
+          "1280": {
+            "lt_16": 0,
+            "16_to_31": 0,
+            "32_to_63": 2,
+            "ge_64": 246
+          }
+        }
+      },
+      "spatial_distribution": {
+        "center_50pct_box_share": 72.98,
+        "outer_15pct_margin_share": 5.24,
+        "grid_3x3_counts": [
+          [
+            5,
+            12,
+            3
+          ],
+          [
+            32,
+            115,
+            34
+          ],
+          [
+            13,
+            24,
+            10
+          ]
+        ]
+      },
+      "photometrics": {
+        "all": {
+          "count": 268,
+          "luma": {
+            "p10": 82.62,
+            "p50": 118.37,
+            "p90": 160.51
+          },
+          "contrast_std": {
+            "p10": 30.55,
+            "p50": 52.34,
+            "p90": 70.85
+          },
+          "dark_below_55": 9,
+          "dark_pct": 3.36,
+          "monochrome_ir": 4,
+          "monochrome_pct": 1.49
+        },
+        "positives": {
+          "count": 117,
+          "luma": {
+            "p10": 89.66,
+            "p50": 118.35,
+            "p90": 156.16
+          },
+          "contrast_std": {
+            "p10": 29.89,
+            "p50": 46.92,
+            "p90": 65.07
+          },
+          "dark_below_55": 1,
+          "dark_pct": 0.85,
+          "monochrome_ir": 0,
+          "monochrome_pct": 0.0
+        },
+        "backgrounds": {
+          "count": 151,
+          "luma": {
+            "p10": 79.67,
+            "p50": 118.53,
+            "p90": 161.59
+          },
+          "contrast_std": {
+            "p10": 34.44,
+            "p50": 54.9,
+            "p90": 71.02
+          },
+          "dark_below_55": 8,
+          "dark_pct": 5.3,
+          "monochrome_ir": 4,
+          "monochrome_pct": 2.65
+        }
+      },
+      "annotations": {
+        "release-1": 126,
+        "draft": 33,
+        "MacaquePose": 36,
+        "OpenImages": 33,
+        "WCS": 40
+      },
+      "r4_methods": {
+        "pre-R4": 260,
+        "YOLOWorld proposal": 7,
+        "manual": 1
+      },
+      "species": {
+        "Macaca mulatta": 45,
+        "Macaca assamensis": 14,
+        "Semnopithecus schistaceus": 4,
+        "unspecified": 37,
+        "Macaca nemestrina": 15,
+        "Macaca arctoides": 2
+      },
+      "sources": {
+        "ZooD": 28,
+        "observation": 28,
+        "wikimedia": 5,
+        "kyoto_oid": 36,
+        "openimages": 33,
+        "small": 98,
+        "WCS": 40
+      },
+      "contexts_top12": {
+        "cat": 47,
+        "openimages_macaque": 36,
+        "dog": 36,
+        "rhesus": 28,
+        "cat+dog": 15,
+        "night_distractor": 15,
+        "medium_proxy": 13,
+        "assamese_wild": 9,
+        "day_distractor": 8,
+        "extension": 6,
+        "regional_observation": 6,
+        "rhesus_himalaya": 5
+      },
+      "regions": {
+        "none": 195,
+        "Range-wide": 23,
+        "Nepal": 4,
+        "idn": 30,
+        "lao": 10,
+        "Regional": 6
+      },
+      "sites": {
+        "Swayambhunath": 1
+      },
+      "contributors": {
+        "attributed_images": 102,
+        "unique_contributors": 73,
+        "top1_images": 6,
+        "top5_images": 22,
+        "top5_share_of_attributed_pct": 21.57
+      }
+    },
+    "test": {
+      "images": 1322,
+      "positives": 279,
+      "backgrounds": 1043,
+      "positive_pct": 21.1,
+      "boxes": 391,
+      "boxes_per_positive": {
+        "1": 212,
+        "2": 45,
+        "3_to_4": 18,
+        "5_plus": 4,
+        "max": 8
+      },
+      "image_geometry": {
+        "short_side_px": {
+          "p10": 680.0,
+          "p50": 768.0,
+          "p90": 1024.0
+        },
+        "long_side_px": {
+          "p10": 1024.0,
+          "p50": 1024.0,
+          "p90": 1024.0
+        },
+        "megapixels": {
+          "p10": 0.7,
+          "p50": 0.79,
+          "p90": 1.05
+        },
+        "square_ar": 75,
+        "square_pct": 5.67,
+        "landscape": 1023,
+        "portrait": 224,
+        "widescreen_16_9_plus": 52
+      },
+      "box_geometry": {
+        "area_pct_quantiles": {
+          "p05": 0.25,
+          "p10": 0.49,
+          "p25": 1.0,
+          "p50": 15.96,
+          "p75": 43.3,
+          "p90": 72.96,
+          "p95": 89.05
+        },
+        "scale_bands": {
+          "tiny_lt_0_25pct": 18,
+          "small_0_25_to_1pct": 80,
+          "medium_1_to_10pct": 68,
+          "large_10_to_50pct": 140,
+          "closeup_ge_50pct": 85
+        },
+        "box_aspect_ratio": {
+          "p10": 0.53,
+          "p50": 0.92,
+          "p90": 1.56
+        },
+        "edge_touching_boxes": 134,
+        "edge_touching_pct": 34.27,
+        "apparent_height_px_letterboxed": {
+          "640": {
+            "lt_16": 3,
+            "16_to_31": 21,
+            "32_to_63": 73,
+            "ge_64": 294
+          },
+          "960": {
+            "lt_16": 2,
+            "16_to_31": 6,
+            "32_to_63": 46,
+            "ge_64": 337
+          },
+          "1280": {
+            "lt_16": 0,
+            "16_to_31": 3,
+            "32_to_63": 21,
+            "ge_64": 367
+          }
+        }
+      },
+      "spatial_distribution": {
+        "center_50pct_box_share": 82.61,
+        "outer_15pct_margin_share": 8.95,
+        "grid_3x3_counts": [
+          [
+            8,
+            10,
+            4
+          ],
+          [
+            42,
+            256,
+            30
+          ],
+          [
+            4,
+            27,
+            10
+          ]
+        ]
+      },
+      "photometrics": {
+        "all": {
+          "count": 1322,
+          "luma": {
+            "p10": 71.48,
+            "p50": 114.38,
+            "p90": 152.19
+          },
+          "contrast_std": {
+            "p10": 34.89,
+            "p50": 52.18,
+            "p90": 71.24
+          },
+          "dark_below_55": 54,
+          "dark_pct": 4.08,
+          "monochrome_ir": 38,
+          "monochrome_pct": 2.87
+        },
+        "positives": {
+          "count": 279,
+          "luma": {
+            "p10": 77.57,
+            "p50": 117.42,
+            "p90": 151.1
+          },
+          "contrast_std": {
+            "p10": 31.43,
+            "p50": 47.22,
+            "p90": 66.81
+          },
+          "dark_below_55": 8,
+          "dark_pct": 2.87,
+          "monochrome_ir": 1,
+          "monochrome_pct": 0.36
+        },
+        "backgrounds": {
+          "count": 1043,
+          "luma": {
+            "p10": 69.21,
+            "p50": 113.81,
+            "p90": 152.95
+          },
+          "contrast_std": {
+            "p10": 36.21,
+            "p50": 53.55,
+            "p90": 72.08
+          },
+          "dark_below_55": 46,
+          "dark_pct": 4.41,
+          "monochrome_ir": 37,
+          "monochrome_pct": 3.55
+        }
+      },
+      "annotations": {
+        "draft": 71,
+        "release-1": 1131,
+        "WCS": 120
+      },
+      "r4_methods": {
+        "pre-R4": 1312,
+        "manual": 4,
+        "YOLOWorld proposal": 6
+      },
+      "species": {
+        "Semnopithecus schistaceus": 31,
+        "unspecified": 145,
+        "Macaca mulatta": 32,
+        "Macaca assamensis": 16,
+        "Semnopithecus entellus": 2,
+        "Macaca nemestrina": 40,
+        "Macaca fascicularis": 4,
+        "Macaca arctoides": 9
+      },
+      "sources": {
+        "observation": 69,
+        "intruder": 1131,
+        "WCS": 122
+      },
+      "contexts_top12": {
+        "cat": 347,
+        "dog": 327,
+        "person": 312,
+        "monkey": 145,
+        "night_distractor": 57,
+        "distant_proxy": 49,
+        "nepal": 33,
+        "extension": 18,
+        "local_species_abroad": 12,
+        "regional_observation": 8,
+        "langur_himalayan": 5,
+        "night_proxy": 4
+      },
+      "regions": {
+        "Range-wide": 14,
+        "none": 1131,
+        "Nepal": 40,
+        "Pokhara vicinity": 3,
+        "field report": 3,
+        "idn": 43,
+        "lao": 79,
+        "Regional": 9
+      },
+      "sites": {},
+      "contributors": {
+        "attributed_images": 69,
+        "unique_contributors": 23,
+        "top1_images": 11,
+        "top5_images": 38,
+        "top5_share_of_attributed_pct": 55.07
+      }
+    },
+    "research": {
+      "images": 613,
+      "positives": 613,
+      "backgrounds": 0,
+      "positive_pct": 100.0,
+      "boxes": 1043,
+      "boxes_per_positive": {
+        "1": 388,
+        "2": 101,
+        "3_to_4": 106,
+        "5_plus": 18,
+        "max": 7
+      },
+      "image_geometry": {
+        "short_side_px": {
+          "p10": 576.0,
+          "p50": 768.0,
+          "p90": 1080.0
+        },
+        "long_side_px": {
+          "p10": 1024.0,
+          "p50": 1024.0,
+          "p90": 1920.0
+        },
+        "megapixels": {
+          "p10": 0.59,
+          "p50": 0.79,
+          "p90": 2.07
+        },
+        "square_ar": 10,
+        "square_pct": 1.63,
+        "landscape": 509,
+        "portrait": 94,
+        "widescreen_16_9_plus": 260
+      },
+      "box_geometry": {
+        "area_pct_quantiles": {
+          "p05": 0.45,
+          "p10": 0.88,
+          "p25": 1.98,
+          "p50": 4.34,
+          "p75": 11.46,
+          "p90": 26.59,
+          "p95": 38.08
+        },
+        "scale_bands": {
+          "tiny_lt_0_25pct": 14,
+          "small_0_25_to_1pct": 111,
+          "medium_1_to_10pct": 616,
+          "large_10_to_50pct": 275,
+          "closeup_ge_50pct": 27
+        },
+        "box_aspect_ratio": {
+          "p10": 0.51,
+          "p50": 0.76,
+          "p90": 1.23
+        },
+        "edge_touching_boxes": 100,
+        "edge_touching_pct": 9.59,
+        "apparent_height_px_letterboxed": {
+          "640": {
+            "lt_16": 1,
+            "16_to_31": 34,
+            "32_to_63": 153,
+            "ge_64": 855
+          },
+          "960": {
+            "lt_16": 0,
+            "16_to_31": 9,
+            "32_to_63": 64,
+            "ge_64": 970
+          },
+          "1280": {
+            "lt_16": 0,
+            "16_to_31": 1,
+            "32_to_63": 34,
+            "ge_64": 1008
+          }
+        }
+      },
+      "spatial_distribution": {
+        "center_50pct_box_share": 72.2,
+        "outer_15pct_margin_share": 12.56,
+        "grid_3x3_counts": [
+          [
+            34,
+            59,
+            38
+          ],
+          [
+            67,
+            532,
+            108
+          ],
+          [
+            41,
+            124,
+            40
+          ]
+        ]
+      },
+      "photometrics": {
+        "all": {
+          "count": 613,
+          "luma": {
+            "p10": 83.27,
+            "p50": 114.78,
+            "p90": 137.75
+          },
+          "contrast_std": {
+            "p10": 30.74,
+            "p50": 40.55,
+            "p90": 56.65
+          },
+          "dark_below_55": 14,
+          "dark_pct": 2.28,
+          "monochrome_ir": 6,
+          "monochrome_pct": 0.98
+        },
+        "positives": {
+          "count": 613,
+          "luma": {
+            "p10": 83.27,
+            "p50": 114.78,
+            "p90": 137.75
+          },
+          "contrast_std": {
+            "p10": 30.74,
+            "p50": 40.55,
+            "p90": 56.65
+          },
+          "dark_below_55": 14,
+          "dark_pct": 2.28,
+          "monochrome_ir": 6,
+          "monochrome_pct": 0.98
+        },
+        "backgrounds": {
+          "count": 0
+        }
+      },
+      "annotations": {
+        "draft": 402,
+        "PriMAT": 211
+      },
+      "r4_methods": {
+        "pre-R4": 248,
+        "YOLOWorld proposal": 200,
+        "manual": 165
+      },
+      "species": {
+        "Semnopithecus schistaceus": 227,
+        "Macaca assamensis": 236,
+        "Macaca mulatta": 72,
+        "Semnopithecus hector": 45,
+        "unspecified": 33
+      },
+      "sources": {
+        "observation": 402,
+        "PriMAT": 211
+      },
+      "contexts_top12": {
+        "wild_observation": 261,
+        "test": 106,
+        "eval": 105,
+        "camera_series": 41,
+        "local_search": 30,
+        "extension": 19,
+        "observation": 16,
+        "nepal": 15,
+        "local_recheck": 7,
+        "low_light": 5,
+        "night_visible": 5,
+        "farms": 3
+      },
+      "regions": {
+        "field report": 3,
+        "Pokhara vicinity": 22,
+        "Nepal": 330,
+        "Thailand": 211,
+        "Regional": 17,
+        "Kaski search area": 30
+      },
+      "sites": {},
+      "contributors": {
+        "attributed_images": 402,
+        "unique_contributors": 187,
+        "top1_images": 41,
+        "top5_images": 98,
+        "top5_share_of_attributed_pct": 24.38
+      }
+    },
+    "default": {
+      "images": 4360,
+      "positives": 2116,
+      "backgrounds": 2244,
+      "positive_pct": 48.53,
+      "boxes": 3278,
+      "boxes_per_positive": {
+        "1": 1516,
+        "2": 374,
+        "3_to_4": 161,
+        "5_plus": 65,
+        "max": 26
+      },
+      "image_geometry": {
+        "short_side_px": {
+          "p10": 316.0,
+          "p50": 683.0,
+          "p90": 1200.0
+        },
+        "long_side_px": {
+          "p10": 474.0,
+          "p50": 1024.0,
+          "p90": 1600.0
+        },
+        "megapixels": {
+          "p10": 0.15,
+          "p50": 0.7,
+          "p90": 1.91
+        },
+        "square_ar": 1284,
+        "square_pct": 29.45,
+        "landscape": 2503,
+        "portrait": 573,
+        "widescreen_16_9_plus": 258
+      },
+      "box_geometry": {
+        "area_pct_quantiles": {
+          "p05": 0.72,
+          "p10": 1.51,
+          "p25": 5.2,
+          "p50": 14.99,
+          "p75": 28.78,
+          "p90": 47.18,
+          "p95": 60.46
+        },
+        "scale_bands": {
+          "tiny_lt_0_25pct": 34,
+          "small_0_25_to_1pct": 210,
+          "medium_1_to_10pct": 1008,
+          "large_10_to_50pct": 1724,
+          "closeup_ge_50pct": 302
+        },
+        "box_aspect_ratio": {
+          "p10": 0.48,
+          "p50": 0.78,
+          "p90": 1.42
+        },
+        "edge_touching_boxes": 638,
+        "edge_touching_pct": 19.46,
+        "apparent_height_px_letterboxed": {
+          "640": {
+            "lt_16": 5,
+            "16_to_31": 31,
+            "32_to_63": 225,
+            "ge_64": 3017
+          },
+          "960": {
+            "lt_16": 3,
+            "16_to_31": 7,
+            "32_to_63": 85,
+            "ge_64": 3183
+          },
+          "1280": {
+            "lt_16": 1,
+            "16_to_31": 4,
+            "32_to_63": 31,
+            "ge_64": 3242
+          }
+        }
+      },
+      "spatial_distribution": {
+        "center_50pct_box_share": 79.29,
+        "outer_15pct_margin_share": 6.04,
+        "grid_3x3_counts": [
+          [
+            66,
+            128,
+            69
+          ],
+          [
+            388,
+            1881,
+            354
+          ],
+          [
+            86,
+            223,
+            83
+          ]
+        ]
+      },
+      "photometrics": {
+        "all": {
+          "count": 4360,
+          "luma": {
+            "p10": 77.27,
+            "p50": 115.43,
+            "p90": 152.28
+          },
+          "contrast_std": {
+            "p10": 30.05,
+            "p50": 47.96,
+            "p90": 67.35
+          },
+          "dark_below_55": 135,
+          "dark_pct": 3.1,
+          "monochrome_ir": 82,
+          "monochrome_pct": 1.88
+        },
+        "positives": {
+          "count": 2116,
+          "luma": {
+            "p10": 80.46,
+            "p50": 114.44,
+            "p90": 150.97
+          },
+          "contrast_std": {
+            "p10": 30.38,
+            "p50": 46.13,
+            "p90": 63.25
+          },
+          "dark_below_55": 24,
+          "dark_pct": 1.13,
+          "monochrome_ir": 24,
+          "monochrome_pct": 1.13
+        },
+        "backgrounds": {
+          "count": 2244,
+          "luma": {
+            "p10": 71.4,
+            "p50": 116.54,
+            "p90": 153.96
+          },
+          "contrast_std": {
+            "p10": 29.6,
+            "p50": 50.49,
+            "p90": 70.22
+          },
+          "dark_below_55": 111,
+          "dark_pct": 4.95,
+          "monochrome_ir": 58,
+          "monochrome_pct": 2.58
+        }
+      },
+      "annotations": {
+        "draft": 598,
+        "release-1": 2846,
+        "WCS": 407,
+        "MacaquePose": 137,
+        "OpenImages": 202,
+        "release-3": 170
+      },
+      "r4_methods": {
+        "pre-R4": 4016,
+        "YOLOWorld proposal": 227,
+        "manual": 117
+      },
+      "species": {
+        "Semnopithecus schistaceus": 75,
+        "unspecified": 1153,
+        "Macaca mulatta": 615,
+        "Macaca assamensis": 105,
+        "Semnopithecus entellus": 2,
+        "Macaca nemestrina": 135,
+        "Macaca fascicularis": 4,
+        "Macaca arctoides": 27
+      },
+      "sources": {
+        "observation": 366,
+        "intruder": 1131,
+        "WCS": 409,
+        "ZooD": 28,
+        "wikimedia": 230,
+        "kyoto_oid": 137,
+        "openimages": 202,
+        "small": 448,
+        "ZooC": 168,
+        "crop": 272,
+        "field": 245,
+        "legacy": 724
+      },
+      "contexts_top12": {
+        "": 724,
+        "cat": 494,
+        "dog": 449,
+        "person": 312,
+        "agricultural": 245,
+        "monkey": 235,
+        "rhesus": 196,
+        "night_distractor": 155,
+        "regional_observation": 148,
+        "openimages_macaque": 137,
+        "Swayambhunath": 130,
+        "extension": 87
+      },
+      "regions": {
+        "Range-wide": 162,
+        "none": 3355,
+        "Nepal": 277,
+        "Pokhara vicinity": 3,
+        "field report": 3,
+        "idn": 259,
+        "lao": 150,
+        "Regional": 149,
+        "Kaski search area": 2
+      },
+      "sites": {
+        "Swayambhunath": 131,
+        "Pashupatinath": 43
+      },
+      "contributors": {
+        "attributed_images": 935,
+        "unique_contributors": 550,
+        "top1_images": 18,
+        "top5_images": 80,
+        "top5_share_of_attributed_pct": 8.56
+      }
+    },
+    "all": {
+      "images": 4973,
+      "positives": 2729,
+      "backgrounds": 2244,
+      "positive_pct": 54.88,
+      "boxes": 4321,
+      "boxes_per_positive": {
+        "1": 1904,
+        "2": 475,
+        "3_to_4": 267,
+        "5_plus": 83,
+        "max": 26
+      },
+      "image_geometry": {
+        "short_side_px": {
+          "p10": 347.4,
+          "p50": 683.0,
+          "p90": 1091.8
+        },
+        "long_side_px": {
+          "p10": 474.0,
+          "p50": 1024.0,
+          "p90": 1600.0
+        },
+        "megapixels": {
+          "p10": 0.17,
+          "p50": 0.7,
+          "p90": 1.93
+        },
+        "square_ar": 1294,
+        "square_pct": 26.02,
+        "landscape": 3012,
+        "portrait": 667,
+        "widescreen_16_9_plus": 518
+      },
+      "box_geometry": {
+        "area_pct_quantiles": {
+          "p05": 0.63,
+          "p10": 1.24,
+          "p25": 3.42,
+          "p50": 11.68,
+          "p75": 25.6,
+          "p90": 43.51,
+          "p95": 57.89
+        },
+        "scale_bands": {
+          "tiny_lt_0_25pct": 48,
+          "small_0_25_to_1pct": 321,
+          "medium_1_to_10pct": 1624,
+          "large_10_to_50pct": 1999,
+          "closeup_ge_50pct": 329
+        },
+        "box_aspect_ratio": {
+          "p10": 0.49,
+          "p50": 0.78,
+          "p90": 1.37
+        },
+        "edge_touching_boxes": 738,
+        "edge_touching_pct": 17.08,
+        "apparent_height_px_letterboxed": {
+          "640": {
+            "lt_16": 6,
+            "16_to_31": 65,
+            "32_to_63": 378,
+            "ge_64": 3872
+          },
+          "960": {
+            "lt_16": 3,
+            "16_to_31": 16,
+            "32_to_63": 149,
+            "ge_64": 4153
+          },
+          "1280": {
+            "lt_16": 1,
+            "16_to_31": 5,
+            "32_to_63": 65,
+            "ge_64": 4250
+          }
+        }
+      },
+      "spatial_distribution": {
+        "center_50pct_box_share": 77.57,
+        "outer_15pct_margin_share": 7.61,
+        "grid_3x3_counts": [
+          [
+            100,
+            187,
+            107
+          ],
+          [
+            455,
+            2413,
+            462
+          ],
+          [
+            127,
+            347,
+            123
+          ]
+        ]
+      },
+      "photometrics": {
+        "all": {
+          "count": 4973,
+          "luma": {
+            "p10": 77.92,
+            "p50": 115.31,
+            "p90": 151.07
+          },
+          "contrast_std": {
+            "p10": 30.19,
+            "p50": 46.78,
+            "p90": 66.6
+          },
+          "dark_below_55": 149,
+          "dark_pct": 3.0,
+          "monochrome_ir": 88,
+          "monochrome_pct": 1.77
+        },
+        "positives": {
+          "count": 2729,
+          "luma": {
+            "p10": 81.04,
+            "p50": 114.46,
+            "p90": 148.33
+          },
+          "contrast_std": {
+            "p10": 30.54,
+            "p50": 44.64,
+            "p90": 62.33
+          },
+          "dark_below_55": 38,
+          "dark_pct": 1.39,
+          "monochrome_ir": 30,
+          "monochrome_pct": 1.1
+        },
+        "backgrounds": {
+          "count": 2244,
+          "luma": {
+            "p10": 71.4,
+            "p50": 116.54,
+            "p90": 153.96
+          },
+          "contrast_std": {
+            "p10": 29.6,
+            "p50": 50.49,
+            "p90": 70.22
+          },
+          "dark_below_55": 111,
+          "dark_pct": 4.95,
+          "monochrome_ir": 58,
+          "monochrome_pct": 2.58
+        }
+      },
+      "annotations": {
+        "draft": 1000,
+        "release-1": 2846,
+        "WCS": 407,
+        "MacaquePose": 137,
+        "OpenImages": 202,
+        "PriMAT": 211,
+        "release-3": 170
+      },
+      "r4_methods": {
+        "pre-R4": 4264,
+        "YOLOWorld proposal": 427,
+        "manual": 282
+      },
+      "species": {
+        "Semnopithecus schistaceus": 302,
+        "unspecified": 1186,
+        "Macaca mulatta": 687,
+        "Macaca assamensis": 341,
+        "Semnopithecus entellus": 2,
+        "Macaca nemestrina": 135,
+        "Macaca fascicularis": 4,
+        "Macaca arctoides": 27,
+        "Semnopithecus hector": 45
+      },
+      "sources": {
+        "observation": 768,
+        "intruder": 1131,
+        "WCS": 409,
+        "ZooD": 28,
+        "wikimedia": 230,
+        "kyoto_oid": 137,
+        "openimages": 202,
+        "small": 448,
+        "PriMAT": 211,
+        "ZooC": 168,
+        "crop": 272,
+        "field": 245,
+        "legacy": 724
+      },
+      "contexts_top12": {
+        "": 724,
+        "cat": 494,
+        "dog": 449,
+        "person": 312,
+        "wild_observation": 265,
+        "agricultural": 245,
+        "monkey": 235,
+        "rhesus": 196,
+        "night_distractor": 155,
+        "regional_observation": 148,
+        "openimages_macaque": 137,
+        "Swayambhunath": 130
+      },
+      "regions": {
+        "Range-wide": 162,
+        "none": 3355,
+        "Nepal": 607,
+        "Pokhara vicinity": 25,
+        "field report": 6,
+        "idn": 259,
+        "lao": 150,
+        "Thailand": 211,
+        "Regional": 166,
+        "Kaski search area": 32
+      },
+      "sites": {
+        "Swayambhunath": 131,
+        "Pashupatinath": 43
+      },
+      "contributors": {
+        "attributed_images": 1337,
+        "unique_contributors": 737,
+        "top1_images": 41,
+        "top5_images": 114,
+        "top5_share_of_attributed_pct": 8.53
+      }
+    }
+  },
+  "anomaly_summary": {
+    "intra_image_iou_gt_0_70": 2,
+    "intra_image_iou_0_50_to_0_70": 10,
+    "site_split_overlap": {
+      "Swayambhunath": {
+        "train": 130,
+        "valid": 1
+      },
+      "Pashupatinath": {
+        "train": 43
+      }
+    },
+    "valid_share_of_default_pct": 6.15,
+    "valid_draft_images": 33,
+    "test_draft_images": 71
+  }
+}

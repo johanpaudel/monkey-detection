@@ -6,5 +6,5 @@ The pilot path is camera to private site network to encrypted connection to cent
 
 The first release in this repository implements only local inference on one source. It does not implement the VPN, cloud ingest, user accounts, permission checks, database, app, or notifications. These should be developed and tested after a one-camera field trial.
 
-The training data is from Roboflow Monkey v2 under the license listed as CC BY 4.0. Review source image rights and the detector framework license before municipal distribution. Do not publish camera URLs, credentials, private video, or trained weights without reviewing access and licenses.
+The training dataset combines curated open-licensed and noncommercial wildlife sources documented in [dataset.md](dataset.md) and `data/NOTICE.txt`. Review source image rights and the detector framework license before municipal distribution. Do not publish camera URLs, credentials, private video, or trained weights without reviewing access and licenses.
 

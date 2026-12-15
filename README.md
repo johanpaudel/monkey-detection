@@ -1,44 +1,78 @@
 # Monkey Detection
 
-An early prototype for detecting monkeys in images and camera footage. The intended municipal system will manage cameras, approved residents, detection records, and alerts centrally.
+Single-class (`0: monkey`) YOLO object detection pipeline and local camera inference CLI built for Pokhara Metropolitan City crop-raiding and urban monkey monitoring.
 
-## Current status
+## Dataset Summary
 
-**Dataset release 6** contains 7,548 image–label pairs. The default training list contains 2,509 monkey images, 470 hard negatives and 157 easy negatives (approximately 80/15/5). See the [release report](docs/release-6.md), [EDA dashboard](docs/eda-release-6.svg) and [local data guide](data/README.md).
+The local dataset is organized in a standard three-split YOLO layout (`data/train`, `data/valid`, `data/test`) with **7,340** verified image-label pairs and **6,694** bounding boxes. See [docs/dataset.md](docs/dataset.md) and [data/README.md](data/README.md) for species coverage, licensing terms, and verification guarantees.
 
-Use `data/unified/data.yaml` for the active dataset. It selects 5,053 training, validation and test images. The 613 noncommercial research images stay separate. Open the [offline gallery](data/unified/review.html) on the machine holding the images to review boxes. Images stay outside Git. Draft training boxes still need independent review.
+| Split | Images | Monkey Positives | Negatives | Bounding Boxes | Notes |
+|---|---:|---:|---:|---:|---|
+| `train` | 5,423 | 4,338 (80%) | 1,085 (15% hard / 5% easy) | 5,896 | Balanced training pool across regional and congeneric species |
+| `valid` | 553 | 267 | 286 | 477 | Contributor, group, sequence, and site-isolated; zero draft boxes |
+| `test` | 1,364 | 233 | 1,131 | 321 | Held-out evaluation including static camera-trap & intruder scenes |
+| **Total** | **7,340** | **4,838** | **2,502** | **6,694** | Verified deduplicated (`dHash` & `SHA-256`) and split-isolated |
 
-See the [Pokhara research and pilot methodology](docs/pokhara-methodology.md) for dataset sources, camera selection, independent evaluation and proposed deployment criteria.
+## Installation
 
-The first YOLO26n pilot was trained for 10 epochs on Roboflow Monkey v2. On its 243 held-out images, precision was 0.902, recall 0.847, mAP@50 was 0.909, and mAP@50–95 was 0.581. These results do not establish performance on municipal cameras. That pilot dataset contains other primates and lacks verified empty scenes.
+Python 3.10+ is required. Create a virtual environment and install the package:
 
-- [Kaggle training notebook](https://www.kaggle.com/code/johanpaudel005/monkey-detection-v1/edit)
-- [Source dataset](https://universe.roboflow.com/aaa-bpy7y/monkey-8wuhp/dataset/2)
+```powershell
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install -e .
+```
 
-## Run the local prototype
+To run dataset verification checks (`numpy` and `Pillow`):
 
-Use Python 3.10 or newer. Create a virtual environment, then install the project with `python -m pip install -e .`. Download the trained `best.pt` from Kaggle into `models/best.pt`. Model weights and camera passwords stay outside Git.
+```powershell
+python -m pip install -e ".[dataset]"
+```
 
-```sh
+## Training & Evaluation
+
+1. Verify dataset integrity, labels, hashes, and split isolation:
+   ```powershell
+   python scripts/verify_dataset.py
+   ```
+2. Launch YOLO training using [configs/train.yaml](configs/train.yaml):
+   ```powershell
+   python scripts/train.py --model yolo11s.pt
+   ```
+   Optional filters preserve the `80:15:5` positive-to-background ratio dynamically:
+   - `--exclude-legacy`: drop `1:1` squashed legacy `640x640` images
+   - `--exclude-noncommercial`: exclude `CC BY-NC` / `CC BY-NC-SA` training images
+   - `--dry-run`: validate paths, counts, and hyperparameters without launching training
+3. Evaluate trained weights by species, pixel scale (`<32 px`, `32-63 px`, `>=64 px`), spatial zone, lighting/IR, and background source:
+   ```powershell
+   python scripts/evaluate.py --model models/best.pt --output outputs/evaluation.json
+   ```
+
+## Local Inference CLI
+
+Place trained weights in `models/best.pt` (kept out of Git), then run inference on stills, video files, webcams, or authorized RTSP streams:
+
+```powershell
 python -m monkey_detector --model models/best.pt --source sample.jpg --output outputs
 python -m monkey_detector --model models/best.pt --source sample.mp4 --output outputs
 python -m monkey_detector --model models/best.pt --source 0 --output outputs
 ```
 
-Set the private `CAMERA_URL` environment variable for an authorized IP camera, then run `python -m monkey_detector --model models/best.pt --source-env CAMERA_URL --output outputs`. Do not paste a credential-bearing camera URL into shared commands or issues. Stills produce an annotated JPEG and a JSON record. Video and camera streams produce an annotated MP4 and JSON Lines records. Press Ctrl+C to stop a live feed. This prototype has no remote streaming or alert delivery.
+For RTSP feeds, pass credentials via environment variable rather than shell arguments:
 
-## Layout
+```powershell
+$env:CAMERA_URL = "rtsp://user:password@camera-address/stream"
+python -m monkey_detector --model models/best.pt --source-env CAMERA_URL --output outputs `
+  --roi "0.0,0.4;1.0,0.4;1.0,1.0;0.0,1.0" --min-hits 2 --window 3 --cooldown-seconds 30
+```
 
-- `src/monkey_detector/` contains inference code.
-- `tests/` checks source parsing and output records.
-- `docs/architecture.md` describes the planned municipal system.
-- `docs/field-testing.md` lists the measurements needed before an outdoor pilot.
-- `models/` and `outputs/` are local, ignored directories.
+## Repository Layout
 
-## Next milestones
-
-1. Collect permitted clips from target cameras and monkey-free scenes.
-2. Review species, boxes, and the independence of train and test splits.
-3. Measure missed monkeys and false alarms by site and distance.
-4. Add central camera workers, authorized streaming, a database, and alerts.
-5. Pilot one site before expanding to several locations.
+- `src/monkey_detector/` — inference CLI, polygon ROI filtering, and temporal alert debouncing
+- `configs/train.yaml` — default 960 px multi-scale training hyperparameters
+- `scripts/verify_dataset.py` — SHA-256, `dHash`, box geometry, `80:15:5` ratio, and split-isolation verifier
+- `scripts/train.py` — training launcher with optional `--exclude-legacy` and `--exclude-noncommercial` views
+- `scripts/evaluate.py` — slice-level evaluator on `valid` and `test` holdouts
+- `docs/` — [architecture](docs/architecture.md), [dataset specification](docs/dataset.md), and [field testing plan](docs/field-testing.md)
+- `tests/` — unit tests for the CLI, dataset verifier, and training/evaluation helpers
+- `data/`, `models/`, `outputs/` — local gitignored workspace directories

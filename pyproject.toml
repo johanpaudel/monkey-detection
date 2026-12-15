@@ -5,13 +5,13 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "municipal-monkey-detection"
 version = "0.1.0"
-description = "Local monkey detection prototype for municipal camera pilots"
+description = "Monkey detection pipeline and camera inference CLI for Pokhara Metropolitan City"
 requires-python = ">=3.10"
 dependencies = ["ultralytics>=8.4,<9", "opencv-python>=4.8,<5"]
 
 [project.optional-dependencies]
 test = ["pytest>=8,<10"]
-dataset = ["numpy>=2,<3", "Pillow>=10", "av>=16", "ijson>=3"]
+dataset = ["numpy>=2,<3", "Pillow>=10"]
 
 [project.scripts]
 monkey-detect = "monkey_detector.cli:main"

@@ -15,3 +15,7 @@ outputs/*
 *.onnx
 *.mp4
 *.zip
+runs/
+build/
+dist/
+*.egg-info/

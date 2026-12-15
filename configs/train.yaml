@@ -1,0 +1,19 @@
+# Training hyperparameters for 960px multi-scale monkey detection
+task: detect
+imgsz: 960
+epochs: 80
+batch: 16
+patience: 20
+rect: false
+mosaic: 1.0
+close_mosaic: 12
+scale: 0.65
+translate: 0.22
+fliplr: 0.5
+flipud: 0.0
+hsv_h: 0.015
+hsv_s: 0.70
+hsv_v: 0.55
+erasing: 0.20
+lr0: 0.01
+cos_lr: true

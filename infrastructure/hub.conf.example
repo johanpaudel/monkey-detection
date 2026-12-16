@@ -1,0 +1,4 @@
+# Add one peer per approved site. Do not include household networks.
+[Peer]
+PublicKey = <site_public_key>
+AllowedIPs = <unique_site_tunnel_address>/32, <isolated_camera_subnet>

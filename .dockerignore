@@ -1,0 +1,8 @@
+**
+!backend/
+!backend/*.py
+!backend/requirements.lock
+!backend/migrations/
+!backend/migrations/env.py
+!backend/migrations/versions/
+!backend/migrations/versions/*.py

@@ -50,3 +50,15 @@ GoogleService-Info.plist
 *.webp
 *.jsonl
 .ruff_cache/
+!infrastructure/*.conf.example
+*.pfx
+*.crt
+*.h5
+*.weights
+*.ckpt
+*.heic
+*.mjpeg
+*.tsv
+*.npz
+*.npy
+*.tar*

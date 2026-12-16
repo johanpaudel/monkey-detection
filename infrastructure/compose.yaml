@@ -1,0 +1,38 @@
+name: pokhara-demo
+services:
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_DB: municipal_demo
+      POSTGRES_USER: municipal_demo
+      POSTGRES_PASSWORD: ${DEMO_DB_SECRET:?Supply a fresh local hex value}
+    volumes:
+      - demo-db:/var/lib/postgresql/data
+    networks: [private]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U municipal_demo -d municipal_demo"]
+      interval: 3s
+      timeout: 2s
+      retries: 20
+  api:
+    build:
+      context: ..
+      dockerfile: infrastructure/Dockerfile
+    environment:
+      MUNICIPAL_MODE: demo
+      DEMO_DATABASE_URL: postgresql+psycopg://municipal_demo:${DEMO_DB_SECRET:?Supply locally}@db/municipal_demo
+    ports: ["127.0.0.1:8000:8000"]
+    depends_on:
+      db:
+        condition: service_healthy
+    volumes:
+      - ../mobile/build/web:/app/mobile/build/web:ro
+    cap_drop: [ALL]
+    read_only: true
+    tmpfs: [/tmp]
+    networks: [private, default]
+networks:
+  private:
+    internal: true
+volumes:
+  demo-db:

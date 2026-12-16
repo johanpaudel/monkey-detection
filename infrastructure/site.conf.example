@@ -1,0 +1,10 @@
+# Planning template only. Configure the isolated camera gateway after approval.
+[Interface]
+Address = <unique_site_tunnel_address>/32
+PrivateKey = <provision_on_gateway>
+
+[Peer]
+PublicKey = <central_public_key>
+Endpoint = <approved_vpn_host>:<approved_port>
+AllowedIPs = <central_ingest_address>/32
+PersistentKeepalive = 25

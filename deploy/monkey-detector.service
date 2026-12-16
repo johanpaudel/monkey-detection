@@ -1,0 +1,29 @@
+[Unit]
+Description=Pokhara Municipal Monkey Detection & Troop Counting Worker
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=ubuntu
+WorkingDirectory=/home/ubuntu/monkey-detection
+EnvironmentFile=/etc/monkey-detector.env
+ExecStart=/home/ubuntu/monkey-detection/.venv/bin/monkey-detect \
+  --model /home/ubuntu/monkey-detection/models/best.onnx \
+  --source-env CAMERA_URL \
+  --camera-id cam-01 \
+  --save-mode alerts \
+  --imgsz 960 \
+  --confidence 0.55 \
+  --frame-interval 12 \
+  --min-hits 3 \
+  --window 5 \
+  --cooldown-seconds 30 \
+  --output /home/ubuntu/monkey-detection/outputs/cam-01
+Restart=always
+RestartSec=5
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target

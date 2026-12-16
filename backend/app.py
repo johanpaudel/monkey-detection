@@ -1,35 +1,51 @@
 import logging
 from collections import defaultdict, deque
 from contextlib import asynccontextmanager
+from pathlib import Path
 from time import monotonic
 
 from fastapi import APIRouter, FastAPI, Request
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
+from fastapi.staticfiles import StaticFiles
 from sqlalchemy import text
 from sqlalchemy.exc import IntegrityError, SQLAlchemyError
+from starlette.middleware.trustedhost import TrustedHostMiddleware
 
 from .access import access
 from .db import database, demo_url
 from .identity import identity
+from .media import media
+from .worker import Worker
 
 
 def create_app(url=None, *, background=True):
     configured = demo_url()
     factory = database(url or configured)
+    worker = Worker(factory)
 
     @asynccontextmanager
     async def lifespan(app):
         logging.warning(
             "LOCAL DEMO: simulated identity, MFA, cameras, detector and delivery"
         )
+        if background:
+            worker.thread.start()
         try:
             yield
         finally:
+            if background:
+                worker.stop.set()
+                worker.thread.join(timeout=6)
             factory.kw["bind"].dispose()
 
     app = FastAPI(title="Pokhara | Local simulation", lifespan=lifespan)
+    app.add_middleware(
+        TrustedHostMiddleware,
+        allowed_hosts=["127.0.0.1", "localhost", "10.0.2.2", "testserver"],
+    )
     app.state.factory = factory
+    app.state.worker = worker
     api = APIRouter(prefix="/api/v1")
     buckets = defaultdict(deque)
 
@@ -82,5 +98,9 @@ def create_app(url=None, *, background=True):
 
     current, admin = identity(api, session)
     access(api, session, current, admin)
+    media(api, session, current, admin, worker)
     app.include_router(api)
+    web = Path(__file__).resolve().parents[1] / "mobile/build/web"
+    if (web / "index.html").is_file():
+        app.mount("/", StaticFiles(directory=web, html=True), name="demo")
     return app

@@ -1,0 +1,27 @@
+# Stage 2 high-resolution native-frame refinement (initialized from Stage 1 best.pt)
+task: detect
+imgsz: 1280
+epochs: 25
+batch: 8
+patience: 15
+rect: false
+mosaic: 0.0
+close_mosaic: 0
+degrees: 3.0
+scale: 0.35
+translate: 0.12
+fliplr: 0.5
+flipud: 0.0
+hsv_h: 0.010
+hsv_s: 0.45
+hsv_v: 0.40
+erasing: 0.10
+optimizer: AdamW
+lr0: 0.00035
+lrf: 0.05
+warmup_epochs: 2.0
+weight_decay: 0.0005
+cos_lr: true
+iou: 0.60
+seed: 42
+deterministic: true

@@ -1,12 +1,13 @@
-# Training hyperparameters for 960px multi-scale monkey detection
+# Stage 1 training hyperparameters calibrated from pre-training EDA
 task: detect
 imgsz: 960
-epochs: 80
+epochs: 100
 batch: 16
-patience: 20
+patience: 35
 rect: false
 mosaic: 1.0
-close_mosaic: 12
+close_mosaic: 15
+degrees: 5.0
 scale: 0.65
 translate: 0.22
 fliplr: 0.5
@@ -16,4 +17,10 @@ hsv_s: 0.70
 hsv_v: 0.55
 erasing: 0.20
 lr0: 0.01
+lrf: 0.01
+warmup_epochs: 3.0
+weight_decay: 0.0005
 cos_lr: true
+iou: 0.60
+seed: 42
+deterministic: true

@@ -3,10 +3,21 @@ from typing import Literal
 
 from fastapi import Depends, Query, Request, Response
 from pydantic import Field, model_validator
-from sqlalchemy import func, select
+from sqlalchemy import func, or_, select
 
 from .identity import Input
-from .models import Camera, Device, Incident, Job, Playback, Preference, Release, Review
+from .models import (
+    Camera,
+    Device,
+    Grant,
+    Incident,
+    Job,
+    Playback,
+    Preference,
+    Release,
+    Review,
+    Site,
+)
 from .policy import audit, permission, require, status
 
 
@@ -124,23 +135,38 @@ def media(api, session, current, admin, worker):
         user=Depends(current),
         db=Depends(session),
     ):
+        now = time()
         q = select(Incident).where(
-            Incident.first >= since, Incident.first <= (until or time())
+            Incident.first >= since,
+            Incident.first <= (now if until is None else min(until, now)),
         )
         if camera:
             q = q.filter_by(camera=camera)
         if state:
             q = q.filter_by(state=state)
-        result = []
-        for event in db.scalars(q.order_by(Incident.first.desc())):
-            if visible(db, user, event):
-                if offset:
-                    offset -= 1
-                else:
-                    result.append(summary(db, event, user.admin))
-                if len(result) == limit:
-                    break
-        return result
+        if not user.admin:
+            q = (
+                q.join(Grant, Grant.camera == Incident.camera)
+                .join(Camera, Camera.id == Incident.camera)
+                .join(Site, Site.id == Camera.site)
+                .where(
+                    Grant.user == user.id,
+                    Grant.events,
+                    Grant.revoked.is_(None),
+                    Grant.start <= Incident.first,
+                    or_(Grant.expires.is_(None), Grant.expires > now),
+                    Site.viewing,
+                    Camera.state.notin_(["disabled", "retired"]),
+                )
+            )
+        page = (
+            q.order_by(Incident.first.desc(), Incident.id).offset(offset).limit(limit)
+        )
+        return [
+            summary(db, event, user.admin)
+            for event in db.scalars(page)
+            if visible(db, user, event)
+        ]
 
     @api.get("/events/{eid}")
     def event(eid: str, user=Depends(current), db=Depends(session)):

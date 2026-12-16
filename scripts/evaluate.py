@@ -2,6 +2,7 @@
 import argparse
 from collections import defaultdict
 from concurrent.futures import ThreadPoolExecutor
+import io
 import json
 from pathlib import Path
 import sys
@@ -226,7 +227,107 @@ def compute_slice_report(
     }
 
 
-def predict_with_model(dataset_dir: Path, rows: list[dict], model_path: Path, imgsz: int, conf: float) -> dict[str, list[dict]]:
+STRESS_MODES = (
+    "clean_holdout",
+    "night_ir_monochrome",
+    "rtsp_low_bitrate",
+    "rain_haze_motion_blur",
+)
+
+
+def calibrate_thresholds(
+    rows: list[dict],
+    raw_preds_by_uid: dict[str, list[dict]],
+    *,
+    iou_thresh: float = 0.50,
+    max_bg_fp_rate: float = 0.025,
+) -> dict:
+    """Sweep confidence thresholds strictly on the validation split."""
+    valid_rows = [r for r in rows if r["split"] == "valid"]
+    rows_by_uid = {r["uid"]: r for r in valid_rows}
+    uids = [r["uid"] for r in valid_rows]
+    sweep = []
+    for conf in [round(0.10 + 0.05 * i, 2) for i in range(13)]:
+        stats_by_uid = {}
+        for r in valid_rows:
+            uid = r["uid"]
+            norm = normalize_predictions(raw_preds_by_uid.get(uid, []), r["width"], r["height"], conf)
+            tp, fp, fn, matched_gt = match_predictions(r["boxes"], norm, iou_thresh)
+            stats_by_uid[uid] = {
+                "tp": tp,
+                "fp": fp,
+                "fn": fn,
+                "pred_count": len(norm),
+                "matched_gt": matched_gt,
+            }
+        summary = score_slice(uids, rows_by_uid, stats_by_uid)
+        summary["conf"] = conf
+        sweep.append(summary)
+
+    balanced = max(
+        sweep,
+        key=lambda item: (item["box_f1"] or -1.0, item["box_precision"] or -1.0, -item["conf"]),
+    )
+    low_fp = [
+        item for item in sweep if item["bg_fp_image_rate"] is not None and item["bg_fp_image_rate"] <= max_bg_fp_rate
+    ]
+    if low_fp:
+        cctv_hp = max(low_fp, key=lambda item: (item["box_f1"] or -1.0, item["image_tp_recall"] or -1.0, -item["conf"]))
+    else:
+        cctv_hp = min(
+            sweep,
+            key=lambda item: (item["bg_fp_image_rate"] if item["bg_fp_image_rate"] is not None else 1.0, -(item["box_f1"] or -1.0)),
+        )
+    return {
+        "split": "valid",
+        "iou_thresh": iou_thresh,
+        "max_bg_fp_rate": max_bg_fp_rate,
+        "sweep": sweep,
+        "balanced_f1": balanced,
+        "cctv_high_precision": cctv_hp,
+    }
+
+
+def apply_stress_perturbation(rgb: np.ndarray, mode: str, rng: np.random.Generator) -> np.ndarray:
+    """Apply reproducible real-world CCTV degradation to an RGB uint8 array without altering target coordinates."""
+    if mode == "clean_holdout":
+        return rgb.copy()
+    if mode == "night_ir_monochrome":
+        out = np.power(np.clip(rgb.astype(np.float32) / 255.0, 0.0, 1.0), 1.85) * 255.0
+        luma = 0.299 * out[:, :, 0] + 0.587 * out[:, :, 1] + 0.114 * out[:, :, 2]
+        noise = rng.normal(0.0, 7.0, size=luma.shape)
+        mono = np.clip(luma + noise, 0.0, 255.0).astype(np.uint8)
+        return np.stack([mono, mono, mono], axis=-1)
+    if mode == "rtsp_low_bitrate":
+        h, w = rgb.shape[:2]
+        dw, dh = max(16, int(round(w * 0.75))), max(16, int(round(h * 0.75)))
+        im = Image.fromarray(rgb, mode="RGB").resize((dw, dh), Image.Resampling.BILINEAR).resize((w, h), Image.Resampling.BILINEAR)
+        buf = io.BytesIO()
+        im.save(buf, format="JPEG", quality=28)
+        buf.seek(0)
+        with Image.open(buf) as decoded:
+            return np.asarray(decoded.convert("RGB"), dtype=np.uint8)
+    if mode == "rain_haze_motion_blur":
+        veiled = 0.72 * rgb.astype(np.float32) + 0.28 * 185.0
+        padded = np.pad(veiled, ((2, 2), (2, 2), (0, 0)), mode="edge")
+        h, w = rgb.shape[:2]
+        acc = np.zeros_like(veiled)
+        for d in range(5):
+            acc += padded[d : d + h, d : d + w]
+        return np.clip(acc / 5.0, 0.0, 255.0).astype(np.uint8)
+    raise ValueError(f"Unsupported stress mode: {mode}")
+
+
+def predict_with_model(
+    dataset_dir: Path,
+    rows: list[dict],
+    model_path: Path,
+    imgsz: int,
+    conf: float,
+    *,
+    nms_iou: float = 0.60,
+    tta: bool = False,
+) -> dict[str, list[dict]]:
     from ultralytics import YOLO
 
     model = YOLO(str(model_path))
@@ -235,13 +336,58 @@ def predict_with_model(dataset_dir: Path, rows: list[dict], model_path: Path, im
     for idx in range(0, len(eval_rows), 16):
         batch = eval_rows[idx : idx + 16]
         paths = [str(dataset_dir / r["split"] / "images" / f"{r['uid']}.jpg") for r in batch]
-        results = model.predict(paths, imgsz=imgsz, conf=conf, verbose=False)
+        results = model.predict(paths, imgsz=imgsz, conf=conf, iou=nms_iou, augment=tta, verbose=False)
         for r, res in zip(batch, results):
             preds_by_uid[r["uid"]] = [
                 {"xywhn": [float(v) for v in b.xywhn[0].tolist()], "conf": float(b.conf.item())}
                 for b in res.boxes
             ]
     return preds_by_uid
+
+
+def run_stress_test(
+    dataset_dir: Path,
+    rows: list[dict],
+    model_path: Path,
+    imgsz: int,
+    conf: float,
+    *,
+    iou_thresh: float = 0.50,
+    nms_iou: float = 0.60,
+    tta: bool = False,
+) -> dict[str, dict]:
+    """Evaluate held-out test split across real-world Pokhara CCTV perturbation regimes."""
+    from ultralytics import YOLO
+
+    model = YOLO(str(model_path))
+    test_rows = [r for r in rows if r["split"] == "test"]
+    rows_by_uid = {r["uid"]: r for r in test_rows}
+    uids = [r["uid"] for r in test_rows]
+    stress_results: dict[str, dict] = {}
+    for mode_idx, mode in enumerate(STRESS_MODES):
+        rng = np.random.default_rng(100 + mode_idx)
+        stats_by_uid = {}
+        for idx in range(0, len(test_rows), 16):
+            batch = test_rows[idx : idx + 16]
+            imgs = []
+            for r in batch:
+                with Image.open(dataset_dir / "test" / "images" / f"{r['uid']}.jpg") as im:
+                    rgb = np.asarray(im.convert("RGB"), dtype=np.uint8)
+                imgs.append(Image.fromarray(apply_stress_perturbation(rgb, mode, rng), mode="RGB"))
+            results = model.predict(imgs, imgsz=imgsz, conf=conf, iou=nms_iou, augment=tta, verbose=False)
+            for r, res in zip(batch, results):
+                raw = [{"xywhn": [float(v) for v in b.xywhn[0].tolist()], "conf": float(b.conf.item())} for b in res.boxes]
+                norm = normalize_predictions(raw, r["width"], r["height"], conf)
+                tp, fp, fn, matched_gt = match_predictions(r["boxes"], norm, iou_thresh)
+                stats_by_uid[r["uid"]] = {
+                    "tp": tp,
+                    "fp": fp,
+                    "fn": fn,
+                    "pred_count": len(norm),
+                    "matched_gt": matched_gt,
+                }
+        stress_results[mode] = score_slice(uids, rows_by_uid, stats_by_uid)
+    return stress_results
 
 
 def load_predictions_jsonl(path: Path) -> dict[str, list[dict]]:
@@ -262,8 +408,11 @@ def main(argv: list[str] | None = None) -> int:
     src.add_argument("--model", type=Path, help="Trained YOLO weights (.pt) to evaluate on valid and test")
     src.add_argument("--predictions", type=Path, help="Precomputed predictions JSONL (uid, predictions)")
     parser.add_argument("--conf", type=float, default=0.25)
-    parser.add_argument("--iou", type=float, default=0.50)
+    parser.add_argument("--iou", type=float, default=0.50, help="GT matching IoU threshold")
+    parser.add_argument("--nms-iou", type=float, default=0.60, help="NMS IoU threshold during prediction")
     parser.add_argument("--imgsz", type=int, default=960)
+    parser.add_argument("--tta", action="store_true", help="Enable Ultralytics test-time augmentation")
+    parser.add_argument("--stress-test", action="store_true", help="Run held-out test stress perturbations")
     parser.add_argument("--output", type=Path, default=Path("outputs/evaluation.json"))
     args = parser.parse_args(argv)
 
@@ -278,13 +427,25 @@ def main(argv: list[str] | None = None) -> int:
     photometrics = {r["uid"]: pv for r, pv in zip(eval_rows, pvals)}
 
     if args.model is not None:
-        preds = predict_with_model(args.dataset, rows, args.model, args.imgsz, args.conf)
+        pred_conf = min(args.conf, 0.10)
+        preds = predict_with_model(
+            args.dataset, rows, args.model, args.imgsz, pred_conf, nms_iou=args.nms_iou, tta=args.tta
+        )
     else:
         preds = load_predictions_jsonl(args.predictions)
 
     report = compute_slice_report(
         rows, preds, iou_thresh=args.iou, conf_thresh=args.conf, imgsz=args.imgsz, photometrics=photometrics
     )
+    report["config"]["nms_iou"] = args.nms_iou
+    report["config"]["tta"] = args.tta
+    report["threshold_calibration_valid"] = calibrate_thresholds(rows, preds, iou_thresh=args.iou)
+    if args.stress_test and args.model is not None:
+        report["real_life_stress_test"] = run_stress_test(
+            args.dataset, rows, args.model, args.imgsz, args.conf,
+            iou_thresh=args.iou, nms_iou=args.nms_iou, tta=args.tta,
+        )
+
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
     print(f"Saved evaluation report to {args.output}")

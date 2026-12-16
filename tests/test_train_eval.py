@@ -6,10 +6,13 @@ import tempfile
 import unittest
 
 import numpy as np
+from PIL import Image
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
+import eda  # noqa: E402
 import evaluate  # noqa: E402
 import train  # noqa: E402
+import verify_dataset as vd  # noqa: E402
 
 
 class TrainAndEvalTests(unittest.TestCase):
@@ -114,6 +117,98 @@ class TrainAndEvalTests(unittest.TestCase):
         self.assertEqual(rep["photometrics"]["valid"]["monochrome_ir"]["tp"], 1)
         self.assertEqual(rep["background_sources"]["crop"]["bg_fp_image_rate"], 1.0)
         self.assertEqual(rep["background_sources"]["field"]["bg_fp_image_rate"], 0.0)
+
+    def test_compute_eda_and_charts(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp) / "data"
+            charts = Path(tmp) / "charts"
+            for sp in ("train", "valid", "test"):
+                (root / sp / "images").mkdir(parents=True)
+                (root / sp / "labels").mkdir(parents=True)
+            rows = []
+            specs = [
+                ("train", "t_p1", "observation", "urban_nepal_himalaya", "Macaca mulatta", "CC BY 4.0", [[0.5, 0.5, 0.2, 0.2]], (80, 90, 60)),
+                ("train", "t_h1", "observation", "hard_goat", "unspecified", "CC BY 4.0", [], (120, 120, 120)),
+                ("valid", "v_p1", "observation", "observation", "Semnopithecus schistaceus", "CC BY 4.0", [[0.2, 0.2, 0.1, 0.1]], (50, 70, 40)),
+                ("test", "x_b1", "intruder", "intruder", "unspecified", "ODbL", [], (40, 40, 40)),
+            ]
+            for idx, (sp, uid, src, ctx, species, lic, boxes, col) in enumerate(specs):
+                im_path = root / sp / "images" / f"{uid}.jpg"
+                im = Image.new("RGB", (128, 96), col)
+                px = im.load()
+                px[idx + 2, idx + 4] = (250, 240, 230)
+                im.save(im_path, "JPEG", quality=95)
+                fp = vd.fingerprint(im_path)
+                fp.update({
+                    "uid": uid,
+                    "split": sp,
+                    "source": src,
+                    "context": ctx,
+                    "species": species,
+                    "license": lic,
+                    "boxes": boxes,
+                })
+                rows.append(fp)
+            (root / "manifest.jsonl").write_text("\n".join(json.dumps(r) for r in rows) + "\n", encoding="utf-8")
+            report, vectors = eda.compute_eda(root, workers=2)
+            self.assertEqual(report["inventory"]["total_images"], 4)
+            self.assertEqual(report["inventory"]["splits"]["train"]["negative_taxonomy"]["hard_goat"], 1)
+            self.assertGreaterEqual(report["dedup_and_isolation"]["cross_split_dhash"]["valid"]["count"], 1)
+            rendered = eda.render_charts(report, vectors, charts)
+            self.assertEqual(len(rendered), 4)
+            self.assertTrue(all(p.exists() for p in rendered))
+
+    def test_calibrate_thresholds_and_stress_perturbations(self):
+        rows = [
+            {
+                "uid": "v1",
+                "split": "valid",
+                "source": "observation",
+                "species": "Macaca mulatta",
+                "width": 1000,
+                "height": 1000,
+                "boxes": [[0.5, 0.5, 0.2, 0.2]],
+            },
+            {
+                "uid": "v_bg",
+                "split": "valid",
+                "source": "observation",
+                "species": "unspecified",
+                "width": 1000,
+                "height": 1000,
+                "boxes": [],
+            },
+        ]
+        preds = {
+            "v1": [{"xywhn": [0.5, 0.5, 0.2, 0.2], "conf": 0.42}],
+            "v_bg": [{"xywhn": [0.2, 0.2, 0.1, 0.1], "conf": 0.22}],
+        }
+        cal = evaluate.calibrate_thresholds(rows, preds, iou_thresh=0.5, max_bg_fp_rate=0.05)
+        self.assertEqual(len(cal["sweep"]), 13)
+        self.assertGreaterEqual(cal["balanced_f1"]["conf"], 0.25)
+        self.assertLessEqual(cal["balanced_f1"]["conf"], 0.40)
+        self.assertEqual(cal["cctv_high_precision"]["bg_fp_image_rate"], 0.0)
+        self.assertEqual(cal["cctv_high_precision"]["box_f1"], 1.0)
+
+        rng = np.random.default_rng(0)
+        img = np.full((64, 64, 3), 140, dtype=np.uint8)
+        img[:, :32, 0] = 200
+        for mode in evaluate.STRESS_MODES:
+            out = evaluate.apply_stress_perturbation(img, mode, rng)
+            self.assertEqual(out.shape, img.shape)
+            self.assertEqual(out.dtype, np.uint8)
+        ir = evaluate.apply_stress_perturbation(img, "night_ir_monochrome", np.random.default_rng(1))
+        self.assertLess(float(np.abs(ir[:, :, 0].astype(int) - ir[:, :, 1].astype(int)).mean()), 1.0)
+
+    def test_cctv_aug_and_cache_parsing(self):
+        self.assertEqual(train.build_cctv_augmentations(0.0), [])
+        augs = train.build_cctv_augmentations(1.0)
+        self.assertIsInstance(augs, list)
+        self.assertFalse(train.parse_cache_arg("false"))
+        self.assertTrue(train.parse_cache_arg("true"))
+        self.assertEqual(train.parse_cache_arg("ram"), "ram")
+        with self.assertRaises(ValueError):
+            train.parse_cache_arg("invalid")
 
 
 if __name__ == "__main__":

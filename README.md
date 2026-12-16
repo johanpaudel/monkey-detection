@@ -2,6 +2,12 @@
 
 Single-class (`0: monkey`) YOLO object detection pipeline and local camera inference CLI built for Pokhara Metropolitan City crop-raiding and urban monkey monitoring.
 
+## Municipal app · local demonstration
+
+See [Windows setup, Android and web, tests, walkthrough and shutdown](docs/municipal-demo.md) and [architecture, risks and pilot plan](docs/municipal-operations.md). The Flutter app in `mobile/` uses the FastAPI service in `backend/`. The demo uses generated frames, simulated sign-in and a local alert recorder. It requires no camera, weights or GPU. Keep it on loopback.
+
+From a prepared checkout, start with `.\backend\demo.ps1` and open [Pokhara Watch](http://127.0.0.1:8000/). Sign in separately as `municipal`, `asha` or `bimal`. Stop with Ctrl+C. See `infrastructure/` for optional Compose and planning templates. The following sections describe the separate AI pipeline.
+
 ## Dataset Summary
 
 The local dataset is organized in a standard three-split YOLO layout (`data/train`, `data/valid`, `data/test`) with **7,340** verified image-label pairs and **6,694** bounding boxes. See [docs/dataset.md](docs/dataset.md) and [data/README.md](data/README.md) for species coverage, licensing terms, and verification guarantees.

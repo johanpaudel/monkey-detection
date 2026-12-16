@@ -97,7 +97,7 @@ def create_app(url=None, *, background=True):
         }
 
     current, admin = identity(api, session)
-    access(api, session, current, admin)
+    access(api, session, current, admin, worker)
     media(api, session, current, admin, worker)
     app.include_router(api)
     web = Path(__file__).resolve().parents[1] / "mobile/build/web"

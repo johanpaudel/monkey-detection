@@ -10,7 +10,7 @@ from time import monotonic, time
 from zoneinfo import ZoneInfo
 
 from PIL import Image, ImageDraw, ImageFont
-from sqlalchemy import delete, select
+from sqlalchemy import delete, select, update
 
 from .models import Camera, Device, Incident, Job, Login, Playback, Preference, User
 from .policy import permission, status, valid_rect
@@ -122,7 +122,7 @@ def quiet(pref, now):
     return start <= hour < end if start < end else hour >= start or hour < end
 
 
-def dispatch(db, now, send=None):
+def dispatch(db, now, send=None, *, failed=()):
     jobs = (
         select(Job)
         .where(Job.state == "pending", Job.due <= now)
@@ -137,7 +137,8 @@ def dispatch(db, now, send=None):
         user = db.get(User, job.user)
         pref = db.scalar(select(Preference).filter_by(user=user.id, camera=camera.id))
         if (
-            not device.enabled
+            camera.id in failed
+            or not device.enabled
             or login.user != user.id
             or login.expires <= now
             or not permission(db, user, camera, "alerts", event.first, now)
@@ -207,6 +208,7 @@ class Worker:
     def __init__(self, factory):
         self.factory = factory
         self.frames = {}
+        self.failed = set()
         self.stats = Counter()
         self.stop = Event()
         self.thread = Thread(target=self.run, daemon=True)
@@ -227,6 +229,7 @@ class Worker:
                         or not valid_rect(camera.mask)
                     ):
                         self.frames.pop(cid, None)
+                        self.failed.discard(cid)
                         for visit in db.scalars(
                             select(Incident).filter_by(camera=cid, state="active")
                         ):
@@ -246,14 +249,22 @@ class Worker:
                     )
                     frame = (camera.version, stamp, jpeg)
                 self.frames[cid] = frame
+                self.failed.discard(cid)
             except Exception:
                 self.stats["errors"] += 1
                 self.frames.pop(cid, None)
+                self.failed.add(cid)
                 logging.error("Simulation camera cycle failed")
         with self.factory.begin() as db:
+            if self.failed:
+                db.execute(
+                    update(Incident)
+                    .where(Incident.camera.in_(self.failed), Incident.state == "active")
+                    .values(state="uncertain")
+                )
             db.execute(delete(Playback).where(Playback.expires <= stamp))
             if deliver:
-                dispatch(db, time() if realtime else stamp)
+                dispatch(db, time() if realtime else stamp, failed=self.failed)
 
     def run(self):
         while not self.stop.is_set():

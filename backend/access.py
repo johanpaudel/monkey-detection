@@ -86,7 +86,7 @@ def grant_access(db, resident, camera, actor, data):
     return {"id": grant.id}
 
 
-def access(api, session, current, admin):
+def access(api, session, current, admin, worker):
     @api.get("/directory")
     def directory(user=Depends(current), db=Depends(session)):
         return [
@@ -194,7 +194,7 @@ def access(api, session, current, admin):
                     id=c.id,
                     alias=c.alias,
                     ward=db.get(Site, c.site).ward,
-                    state=status(c, time()),
+                    state="unavailable" if c.id in worker.failed else status(c, time()),
                     last=c.last_frame,
                     live=live,
                     events=events,

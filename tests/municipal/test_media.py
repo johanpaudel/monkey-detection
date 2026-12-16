@@ -1,11 +1,14 @@
+from datetime import datetime
+from io import BytesIO
 from time import monotonic, time
 from unittest.mock import Mock
 
+from PIL import Image
 from sqlalchemy import select, update
 from test_access import API, Demo
 
 from backend.models import Camera, Grant, Job, Site
-from backend.worker import dispatch, observe, patterns
+from backend.worker import KTM, dispatch, observe, patterns
 
 
 class Streams(Demo):
@@ -83,6 +86,64 @@ class Streams(Demo):
         self.worker.tick(time(), 11)
         self.assertEqual(self.call("/metrics", self.staff)["jobs"], {"discarded": 2})
         self.assertEqual(self.call("/events", self.a), [])
+
+    def test_scopes_and_encoded_mask(self):
+        with self.factory.begin() as db:
+            grant = db.get(Grant, self.gid)
+            grant.events = grant.alerts = False
+            db.scalar(select(Grant).where(Grant.id != self.gid)).live = False
+        self.visit()
+        self.assertEqual(self.call("/events", self.a), [])
+        self.assertEqual(self.call("/alerts", self.a), [])
+        visit = self.call("/events", self.b)[0]
+        self.call("/events/" + visit["id"], self.a, code=404)
+        self.call(self.path + "/sessions", self.b, {}, 404)
+        sid = self.call(self.path + "/sessions", self.a, {})["id"]
+        with Image.open(BytesIO(self.frame(self.a, sid))) as image:
+            self.assertLess(max(image.getpixel((40, 320))), 5)
+            self.assertGreater(max(image.getpixel((400, 320))), 50)
+
+    def test_quiet_and_switched_device(self):
+        self.visit(False)
+        hour = datetime.now(KTM).hour
+        self.call(
+            self.path + "/preferences",
+            self.a,
+            dict(muted=False, quiet_from=hour, quiet_until=(hour + 2) % 24),
+            method="PUT",
+        )
+        self.call("/logout", self.b, {})
+        replacement = self.login("bimal")
+        self.call("/device", replacement, {"enabled": True}, method="PUT")
+        self.worker.tick(time(), 11)
+        self.assertEqual(self.call("/metrics", self.staff)["jobs"], {"discarded": 2})
+        self.assertEqual(self.call("/alerts", replacement), [])
+
+    def test_independent_camera_fault_and_recovery(self):
+        from unittest.mock import patch
+
+        from backend.worker import render
+
+        def fail_one(camera, *args):
+            if camera.id == self.cid:
+                raise RuntimeError("simulated decoder fault")
+            return render(camera, *args)
+
+        self.visit(False)
+        with (
+            self.assertLogs(level="ERROR"),
+            patch("backend.worker.render", side_effect=fail_one),
+        ):
+            self.worker.tick()
+        self.assertEqual(self.call("/cameras", self.a)[0]["state"], "unavailable")
+        self.assertEqual(self.call("/events", self.a)[0]["state"], "uncertain")
+        self.assertEqual(self.call("/alerts", self.a), [])
+        self.assertNotIn(self.cid, self.worker.frames)
+        self.assertEqual(len(self.worker.frames), 1)
+        self.assertEqual(self.worker.stats["errors"], 1)
+        self.worker.tick()
+        self.assertEqual(len(self.worker.frames), 2)
+        self.assertEqual(self.call("/cameras", self.a)[0]["state"], "live")
 
     def test_silent_offline_and_mask(self):
         self.visit(False)

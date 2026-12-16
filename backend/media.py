@@ -82,7 +82,7 @@ def media(api, session, current, admin, worker):
         login = db.info["login"]
         camera = db.get(Camera, cid)
         grant = require(permission(db, user, camera, "live"))
-        require(status(camera, time()) == "live", 503)
+        require(cid not in worker.failed and status(camera, time()) == "live", 503)
         count = db.scalar(
             select(func.count())
             .select_from(Playback)

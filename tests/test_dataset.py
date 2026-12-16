@@ -89,11 +89,15 @@ class DatasetVerificationTests(unittest.TestCase):
         self.assertEqual(sum(vd.background_category(r) == "easy" for r in first), 1)
         vd.validate_manifest(first, check_train_ratio=True)
 
-    def test_openimages_background_difficulty(self):
+    def test_background_difficulty_categories(self):
         easy = {"uid": "oi1", "source": "openimages", "context": "distractor_house+porch", "boxes": []}
         hard = {"uid": "oi2", "source": "openimages", "context": "distractor_dog+person", "boxes": []}
+        urban_easy = {"uid": "ue1", "source": "wikimedia", "context": "easy_rooftop", "boxes": []}
+        urban_hard = {"uid": "uh1", "source": "observation", "context": "hard_goat", "boxes": []}
         self.assertEqual(vd.background_category(easy), "easy")
         self.assertEqual(vd.background_category(hard), "hard")
+        self.assertEqual(vd.background_category(urban_easy), "easy")
+        self.assertEqual(vd.background_category(urban_hard), "hard")
 
     def test_rejects_split_leakage_and_restricted_holdouts(self):
         base = {

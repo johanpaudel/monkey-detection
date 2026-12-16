@@ -42,13 +42,18 @@ def background_category(row: dict) -> str:
     """Classify a record into monkey, hard negative, or easy negative."""
     if row["boxes"]:
         return "monkey"
+    ctx = row.get("context", "")
+    if ctx.startswith("easy_"):
+        return "easy"
+    if ctx.startswith("hard_"):
+        return "hard"
     source = row["source"]
     if source in {"field", "crop"}:
         return "easy"
-    if source in {"WCS", "SWG", "small"}:
+    if source in {"WCS", "SWG", "small", "intruder"}:
         return "hard"
     if source == "openimages":
-        tags = set(row.get("context", "").removeprefix("distractor_").split("+"))
+        tags = set(ctx.removeprefix("distractor_").split("+"))
         return "easy" if tags <= {"house", "porch", "building"} else "hard"
     raise ValueError(f"Unclassified background source: {source}")
 
@@ -161,11 +166,13 @@ def validate_manifest(rows: list[dict], *, check_train_ratio: bool = True) -> No
             val = r.get(field)
             if val and groups.setdefault((field, str(val)), split) != split:
                 raise ValueError(f"Split leakage: {field}={val} appears in multiple splits")
+        if r.get("annotation") == "draft":
+            raise ValueError(f"Draft annotation not permitted in {split}: {uid}")
+        if r.get("source") == "legacy":
+            raise ValueError(f"Legacy squashed image not permitted in {split}: {uid}")
         if split in ("valid", "test"):
             if "nc" in r["license"].lower():
                 raise ValueError(f"Noncommercial image not permitted in holdout {split}: {uid}")
-            if r.get("annotation") == "draft":
-                raise ValueError(f"Draft annotation not permitted in holdout {split}: {uid}")
         boxes = validate_boxes(r["boxes"])
         for i in range(len(boxes)):
             for j in range(i + 1, len(boxes)):
